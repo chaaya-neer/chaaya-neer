@@ -1,3 +1,5 @@
+import { HOSTS } from '../data/propertyData';
+
 const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold';
 
@@ -7,10 +9,6 @@ const FOOTER_LINKS = [
   { href: '#attractions', label: 'Bhimtal Bucket List' },
   { href: '#reserve', label: 'Trip Calculator' },
 ] as const;
-
-const HOST_EMAIL = 'stays@chaayaneerbhimtal.in';
-const HOST_PHONE_DISPLAY = '+91 94120 48219';
-const HOST_PHONE_TEL = '+919412048219';
 
 export function Footer() {
   return (
@@ -53,21 +51,28 @@ export function Footer() {
           <div className="md:col-span-4">
             <p className="text-xs font-mono text-white/75 mb-3">Direct Host Line</p>
             <address className="not-italic space-y-2 text-sm text-white/85">
-              <p className="font-semibold text-white">Vikram & Kavita Bisht</p>
+              <p>
+                <span className="text-white/75">Host:</span>{' '}
+                <span className="font-semibold text-white">{HOSTS.host}</span>
+              </p>
+              <p>
+                <span className="text-white/75">Co-host:</span>{' '}
+                <span className="font-semibold text-white">{HOSTS.coHost}</span>
+              </p>
               <p className="font-mono text-xs">
                 <a
-                  href={`mailto:${HOST_EMAIL}`}
+                  href={`mailto:${HOSTS.email}`}
                   className={`rounded-sm text-white/75 hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
                 >
-                  {HOST_EMAIL}
+                  {HOSTS.email}
                 </a>
               </p>
               <p className="font-mono text-xs tabular-nums text-white/75">
                 <a
-                  href={`tel:${HOST_PHONE_TEL}`}
+                  href={`tel:${HOSTS.phoneTel}`}
                   className={`rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
                 >
-                  {HOST_PHONE_DISPLAY}
+                  {HOSTS.phoneDisplay}
                 </a>{' '}
                 · 08:00 – 20:00 IST
               </p>

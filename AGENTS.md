@@ -33,7 +33,8 @@ next.config.ts              Next.js config: static export, basePath from PAGES_B
 .github/workflows/nextjs.yml  Builds on PRs; deploys out/ to GitHub Pages from main
 src/lib/assetPath.ts        Prefixes public/ URLs with the base path
 postcss.config.mjs          Tailwind v4 PostCSS plugin
-public/images/              Property and attraction JPGs, served at /images/...
+public/images/suite/         Real photos of the suite (resized to ≤1600 px, metadata stripped)
+public/images/attractions/   Photos of nearby attractions
 src/app/layout.tsx          Root layout: <html>, next/font setup, SEO/OG metadata
 src/app/page.tsx            Route "/" (server component) that renders <HomePage />
 src/app/globals.css         Tailwind import, @theme design tokens, base styles

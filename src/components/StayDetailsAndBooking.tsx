@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { Check, X } from 'lucide-react';
-import { ARRIVAL_ROUTES, GUEST_REVIEWS, STAY_ADDONS } from '../data/propertyData';
+import { ARRIVAL_ROUTES, GUEST_REVIEWS, HOSTS, STAY_ADDONS } from '../data/propertyData';
 
 const NIGHTLY_RATE_INR = 6800;
 const GST_RATE = 0.12;
@@ -282,7 +282,14 @@ export function StayDetailsAndBooking({
               <div className="py-4 flex justify-between gap-4">
                 <dt className="text-ink-secondary">Your hosts</dt>
                 <dd className="text-xs font-medium text-ink text-right max-w-[24ch]">
-                  Vikram & Kavita Bisht + on-site caretaker
+                  {HOSTS.host} (host) & {HOSTS.coHost} (co-host)
+                  <br />
+                  <a
+                    href={`tel:${HOSTS.phoneTel}`}
+                    className="font-mono tabular-nums text-cobalt hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep"
+                  >
+                    {HOSTS.phoneDisplay}
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -344,7 +351,7 @@ export function StayDetailsAndBooking({
                 You’re on the calendar radar, {fullName.trim()}.
               </h3>
               <p className="text-sm text-white/80 leading-relaxed mb-6">
-                Vikram & Kavita usually reply within 3 hours on WhatsApp ({phone.trim()}) or email ({email.trim()}) with exact availability. Zero upfront payment needed right now.
+                {HOSTS.shortNames} usually reply within 3 hours on WhatsApp ({phone.trim()}) or email ({email.trim()}) with exact availability. Zero upfront payment needed right now.
               </p>
 
               <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-white/15 text-xs mb-6">
@@ -734,7 +741,14 @@ export function StayDetailsAndBooking({
                 </button>
 
                 <p className="text-xs text-white/65 mt-4 leading-relaxed">
-                  No card needed now. Direct WhatsApp & email reply from Vikram & Kavita within 3 hours.
+                  No card needed now. Direct WhatsApp & email reply from {HOSTS.shortNames} within 3 hours. Questions first? Call{' '}
+                  <a
+                    href={`tel:${HOSTS.phoneTel}`}
+                    className="font-mono tabular-nums text-white underline decoration-white/30 underline-offset-2 hover:text-gold rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    {HOSTS.phoneDisplay}
+                  </a>
+                  .
                 </p>
               </aside>
             </form>
