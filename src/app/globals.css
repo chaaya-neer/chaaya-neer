@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Font families come from next/font in src/app/layout.tsx, exposed as CSS variables on <html>. */
+@theme inline {
+  --font-display: var(--font-bricolage), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme {
+  --color-canvas: #fbf7ec;
+  --color-surface: #ffffff;
+  --color-surface-tint: #f4ecd6;
+  --color-oak-deep: #1c1812;
+  --color-oak-mid: #2a251c;
+  --color-ink: #1d1a14;
+  --color-ink-secondary: #4a4336;
+  --color-ink-muted: #6b6252;
+  --color-hairline: #e6dcc4;
+  --color-gold: #e8c35a;
+  --color-gold-hover: #d9ae3f;
+  --color-cobalt: #2a4f9e;
+  --color-cobalt-hover: #1f3d7d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

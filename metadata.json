@@ -1,0 +1,6 @@
+{
+  "name": "Deodar House — Bhimtal Lakeside Suite",
+  "description": "A stone-and-deodar Airbnb suite overlooking Bhimtal Lake in Kumaon, Uttarakhand, featuring private lake-view veranda, property gallery, and curated local attractions guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

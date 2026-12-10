@@ -1,0 +1,478 @@
+export type AttractionCategory = 'all' | 'lakes' | 'trails' | 'heritage';
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  shortLabel: string;
+  title: string;
+  area: string;
+  caption: string;
+  vibeLine: string;
+}
+
+export interface RoomTab {
+  id: string;
+  label: string;
+  headline: string;
+  copy: string;
+  highlights: string[];
+  metricValue: string;
+  metricLabel: string;
+}
+
+export interface FeaturedAttraction {
+  id: string;
+  name: string;
+  category: Exclude<AttractionCategory, 'all'>;
+  categoryLabel: string;
+  distanceKm: string;
+  travelTime: string;
+  bestTime: string;
+  image: string;
+  summary: string;
+  hostNote: string;
+}
+
+export interface DirectoryAttraction {
+  id: string;
+  name: string;
+  category: Exclude<AttractionCategory, 'all'>;
+  categoryLabel: string;
+  distanceKm: string;
+  travelTime: string;
+  bestTime: string;
+  elevationOrEra: string;
+  summary: string;
+  hostTip: string;
+}
+
+export interface ItineraryDay {
+  day: number;
+  label: string;
+  title: string;
+  pace: string;
+  stops: {
+    time: string;
+    place: string;
+    detail: string;
+  }[];
+}
+
+export interface GuestReview {
+  id: string;
+  name: string;
+  origin: string;
+  stayPeriod: string;
+  nights: number;
+  highlight: string;
+  quote: string;
+}
+
+export interface StayAddon {
+  id: string;
+  label: string;
+  description: string;
+  priceInr: number;
+  unit: 'per stay' | 'per night';
+}
+
+export const PROPERTY_IMAGES = {
+  veranda: '/images/hero_bhimtal_veranda_1796907737328.jpg',
+  bedroom: '/images/suite_king_bedroom_1796907735624.jpg',
+  hearth: '/images/suite_reading_hearth_1796907736818.jpg',
+  bhimtalLake: '/images/attraction_bhimtal_lake_1796907737266.jpg',
+  sattal: '/images/attraction_sattal_forest_1796907743626.jpg',
+  naukuchiatal: '/images/attraction_naukuchiatal_lake_1796907742136.jpg',
+} as const;
+
+export const PROPERTY_SPECS = [
+  { label: 'Altitude', value: '1,370 m', note: 'Mist literally drifts past the deck' },
+  { label: 'Work Wi-Fi', value: '150 Mbps', note: 'Fiber + 24h power backup' },
+  { label: 'Per Person', value: '₹3,400', note: 'Split for 2 · brekkie included' },
+  { label: 'To the Water', value: '6 min walk', note: 'Straight down to Bhimtal Lake' },
+] as const;
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'veranda',
+    src: PROPERTY_IMAGES.veranda,
+    shortLabel: 'Lake Deck',
+    title: 'Private Lake-View Veranda',
+    area: '180 sq ft · South-West Facing',
+    vibeLine: 'Golden hour chai hits completely different out here.',
+    caption:
+      'Cantilevered right above terraced oak trees with zero blocking rooftops, a woven wool daybed, and unobstructed views over Bhimtal Lake.',
+  },
+  {
+    id: 'bedroom',
+    src: PROPERTY_IMAGES.bedroom,
+    shortLabel: 'King Suite',
+    title: 'Stone & Deodar King Bedroom',
+    area: '320 sq ft · Full Upper Floor',
+    vibeLine: 'Real mountain stone walls, cedar beams, crisp hotel-grade linen.',
+    caption:
+      'Restored Kumaoni stone masonry paired with tall teak French doors that swing wide open to morning birdsong and pine air.',
+  },
+  {
+    id: 'hearth',
+    src: PROPERTY_IMAGES.hearth,
+    shortLabel: 'Hearth & Desk',
+    title: 'Wood Fireplace & Work Nook',
+    area: '140 sq ft · Corner Study',
+    vibeLine: 'Zoom calls by morning, real oak wood fire by 8 PM.',
+    caption:
+      'A proper solid-teak desk facing misty pine ridges for remote workdays, right next to a crackling stone hearth for cold Kumaon nights.',
+  },
+];
+
+export const ROOM_TABS: RoomTab[] = [
+  {
+    id: 'sleep',
+    label: 'Sleep & Views',
+    headline: 'Wake up to lake fog, not hotel hallway noise',
+    copy: 'You get the entire upper floor to yourself with a private stone-step entry, acoustic French doors, and thick slate walls that stay breezy in summer and cozy in winter.',
+    metricValue: '640 sq ft',
+    metricLabel: 'Private suite + covered deck',
+    highlights: [
+      'Solid teak king bed with orthopedic latex mattress & crisp cotton percale',
+      'Double French doors opening straight from the bed onto the lake veranda',
+      'Hot pressurized rain shower with locally pressed Himalayan apricot bath oils',
+      'Blackout khadi drapes for guilt-free 10 AM mountain sleep-ins',
+    ],
+  },
+  {
+    id: 'work',
+    label: 'Workcation Setup',
+    headline: 'Actually reliable Wi-Fi so you can extend your trip',
+    copy: 'No pretending 3G hotspot counts as "work-friendly." We run dedicated 150 Mbps fiber straight into the suite backed by a 24-hour lithium inverter.',
+    metricValue: '150 Mbps',
+    metricLabel: 'Symmetrical fiber + power backup',
+    highlights: [
+      'Dedicated router inside the room with clean video-call upload speeds',
+      'Window-facing solid teak desk with real chair & surge-protected plugs',
+      'Zero generator noise — silent automatic battery switchover during storms',
+      'Fresh pour-over coffee & Kausani green tea stocked at your desk',
+    ],
+  },
+  {
+    id: 'food',
+    label: 'Food & Chai',
+    headline: 'Homemade Kumaoni breakfast served right on your deck',
+    copy: 'Skip overpriced tourist buffets. Our caretaker family cooks fresh mountain breakfasts downstairs using fruit and greens from June Estate orchards.',
+    metricValue: 'Included',
+    metricLabel: 'Daily breakfast · 07:30 – 10:30',
+    highlights: [
+      'Rotating spread of mandua rotis, alu ke gutke, farm eggs & plum jam',
+      'Bottomless masala chai, Kausani green tea & freshly ground pour-over',
+      'Optional hearthside Kumaoni thali dinners cooked fresh on request',
+      'Filtered mountain spring water refilled daily in glass carafes',
+    ],
+  },
+  {
+    id: 'chill',
+    label: 'Night & Arrival',
+    headline: 'Easy road access, zero mall-road traffic chaos',
+    copy: 'Tucked 220 meters above the quiet northern loop road — close enough to walk to the lake in six minutes, far enough that all you hear at night are crickets.',
+    metricValue: '45 min',
+    metricLabel: 'Drive from Kathgodam Railway Station',
+    highlights: [
+      'Wood-burning stone fireplace stocked with seasoned oak logs (Oct – Mar)',
+      'Private gated car parking bay with smooth hill-road entry',
+      'Curated mini-library of Kumaon lore, indie photography & board games',
+      'Trusted local drivers on speed dial for station pickups & Sattal runs',
+    ],
+  },
+];
+
+export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
+  {
+    id: 'bhimtal-lake',
+    name: 'Bhimtal Lake & Island',
+    category: 'lakes',
+    categoryLabel: 'Lakes & Kayaks',
+    distanceKm: '0.4 km',
+    travelTime: '6 min walk',
+    bestTime: '06:30 – 09:00',
+    image: PROPERTY_IMAGES.bhimtalLake,
+    summary:
+      'Bigger, greener, and way less crowded than Nainital. Grab an early wooden rowboat out to the tiny forested island right in the middle of the lake.',
+    hostNote:
+      'Head to the old stone dam end before 08:00 — the water turns into a literal mirror and you get the whole lake practically to yourself before day-trippers roll in.',
+  },
+  {
+    id: 'sattal',
+    name: 'Sattal Forest Lakes',
+    category: 'trails',
+    categoryLabel: 'Forest & Trails',
+    distanceKm: '11.2 km',
+    travelTime: '25 min drive',
+    bestTime: '07:00 – 11:30',
+    image: PROPERTY_IMAGES.sattal,
+    summary:
+      'Seven interconnected turquoise lakes hidden inside thick oak and deodar woods. Insane birding, quiet pine-needle trails, and zero honking.',
+    hostNote:
+      'Skip the crowded main picnic dock and walk the quiet dirt loop past Nal Damyanti Tal and Garuda Tal. Bring your camera for iridescent blue magpies.',
+  },
+  {
+    id: 'naukuchiatal',
+    name: 'Naukuchiatal',
+    category: 'lakes',
+    categoryLabel: 'Lakes & Kayaks',
+    distanceKm: '4.5 km',
+    travelTime: '12 min drive',
+    bestTime: '15:30 – 18:00',
+    image: PROPERTY_IMAGES.naukuchiatal,
+    summary:
+      'The deepest nine-cornered lake in the region, framed by lotus blooms and terraced hillsides. Best spot around for sunset kayaking or doing absolutely nothing.',
+    hostNote:
+      'Walk the shaded western footpath near the weathered wooden jetty around 16:30, then grab hot ginger-lemon tea at the tiny ridge café above Kamal Tal.',
+  },
+];
+
+export const DIRECTORY_ATTRACTIONS: DirectoryAttraction[] = [
+  {
+    id: 'bhimeshwar-temple',
+    name: 'Bhimeshwar Mahadev Temple',
+    category: 'heritage',
+    categoryLabel: 'Old-School Gems',
+    distanceKm: '0.9 km',
+    travelTime: '12 min walk',
+    bestTime: '07:00 – 10:00',
+    elevationOrEra: '17th Century Stone Shrine',
+    summary:
+      'A peaceful carved-stone Kumaoni Shiva temple tucked right beside the lake outlet with slatted timber eaves and cool slate courtyards.',
+    hostTip:
+      'Super easy loop right after your morning lake walk — stop for 15 quiet minutes before heading back up for breakfast.',
+  },
+  {
+    id: 'butterfly-research',
+    name: 'Butterfly Research Centre, Jones Estate',
+    category: 'heritage',
+    categoryLabel: 'Old-School Gems',
+    distanceKm: '2.1 km',
+    travelTime: '8 min drive',
+    bestTime: '10:30 – 15:00',
+    elevationOrEra: '2,400+ Himalayan Specimens',
+    summary:
+      'A delightfully nerdy hidden gem inside a colonial oak bungalow housing India’s fourth-largest collection of Himalayan butterflies and giant moths.',
+    hostTip:
+      'Tell us the night before so we can call ahead for the curator walkthrough — the shaded estate walk up to the bungalow is worth it alone.',
+  },
+  {
+    id: 'folk-culture-museum',
+    name: 'Lok Sanskriti Sangrahalaya',
+    category: 'heritage',
+    categoryLabel: 'Old-School Gems',
+    distanceKm: '1.8 km',
+    travelTime: '6 min drive',
+    bestTime: '10:00 – 16:30',
+    elevationOrEra: 'Kumaoni Folk & Aipan Art',
+    summary:
+      'An intimate private museum celebrating traditional Kumaoni Aipan geometric art, antique copper craft, wood carvings, and prehistoric Himalayan rock art.',
+    hostTip:
+      'Don’t rush past the upstairs room — the 19th-century archival hill photos of old Kumaon trails are genuinely fascinating.',
+  },
+  {
+    id: 'hidimba-parvat',
+    name: 'Hidimba Parvat Ridge Trail',
+    category: 'trails',
+    categoryLabel: 'Forest & Trails',
+    distanceKm: '3.6 km',
+    travelTime: '10 min drive to start',
+    bestTime: '06:30 – 09:30',
+    elevationOrEra: '1,620 m · 4 km Pine Loop',
+    summary:
+      'A crisp pine-scented hike up to the Vankhandi wildlife ridge with wide-angle views over Bhimtal valley and distant snow peaks on clear mornings.',
+    hostTip:
+      'Wear sneakers with real grip — dry pine needles get slippery. Grab our bamboo walking sticks from the front entry before heading out.',
+  },
+];
+
+export const ITINERARY_DAYS: ItineraryDay[] = [
+  {
+    day: 1,
+    label: 'Day 01',
+    title: 'Main Character Arrival & Lake Dusk',
+    pace: 'Zero rushing · All on foot',
+    stops: [
+      {
+        time: '14:30',
+        place: 'Drop Bags & Deck Chai',
+        detail: 'Kick off your shoes on the veranda with hot Kausani green tea and roasted pahadi walnuts while the lake clouds roll in.',
+      },
+      {
+        time: '16:15',
+        place: 'Bhimtal Embankment & Island Row',
+        detail: 'Stroll 6 minutes down to the jetty for a slow wooden rowboat loop around the central island as the light turns gold.',
+      },
+      {
+        time: '18:00',
+        place: 'Bhimeshwar Stone Courtyard',
+        detail: 'Catch the evening bells at the 17th-century temple right beside the dam wall before twilight.',
+      },
+      {
+        time: '20:00',
+        place: 'Fireplace Kumaoni Dinner',
+        detail: 'Head back for crackling oak logs, steaming bhatt ki churkani, red mountain rice, and warm jaggery halwa.',
+      },
+    ],
+  },
+  {
+    day: 2,
+    label: 'Day 02',
+    title: 'Sattal Forest Mode & Hidden Estates',
+    pace: 'Outdoorsy morning · Slow afternoon',
+    stops: [
+      {
+        time: '07:15',
+        place: 'Sattal Secret Shoreline Loop',
+        detail: '25-minute scenic drive into the oak sanctuary for forest trails around Nal Damyanti Tal and Garuda Tal.',
+      },
+      {
+        time: '11:30',
+        place: 'Butterfly Research Centre',
+        detail: 'Step inside the historic Jones Estate bungalow for rare Himalayan butterflies and vintage natural-history vibes.',
+      },
+      {
+        time: '13:30',
+        place: 'Bhowali Orchard & Café Stop',
+        detail: 'Pick up fresh mountain peaches, wildflower honey, and grab coffee along shaded orchard roads.',
+      },
+      {
+        time: '16:30',
+        place: 'Golden Hour Reading or Remote Sprint',
+        detail: 'Wrap up work or sink into the veranda daybed with playlists and mountain mist.',
+      },
+    ],
+  },
+  {
+    day: 3,
+    label: 'Day 03',
+    title: 'Ridge Sunrise, Kayaks & Goodbye',
+    pace: 'Big views · Easy checkout',
+    stops: [
+      {
+        time: '06:45',
+        place: 'Hidimba Parvat Morning Hike',
+        detail: 'Watch valley mist lift off the lakes from the pine ridge above Bhimtal — totally worth the early alarm.',
+      },
+      {
+        time: '09:15',
+        place: 'Big Veranda Breakfast',
+        detail: 'Mandua rotis, farm eggs, plum jam, and one last slow coffee facing the water.',
+      },
+      {
+        time: '11:30',
+        place: 'Naukuchiatal & Folk Art Museum',
+        detail: 'Swing by Lok Sanskriti Sangrahalaya and spend a final hour by Naukuchiatal’s wooden dock before heading to Kathgodam.',
+      },
+    ],
+  },
+];
+
+export const GUEST_REVIEWS: GuestReview[] = [
+  {
+    id: 'r1',
+    name: 'Meera & Siddharth K.',
+    origin: 'Pune',
+    stayPeriod: 'Nov 2025',
+    nights: 4,
+    highlight: 'Zero-drop workcation + insane morning lake fog',
+    quote:
+      'We booked for a 4-day workcation and genuinely didn’t want to leave. Took client calls all day from the teak desk with rock-solid fiber Wi-Fi, then walked down to the lake at 5 PM with zero Nainital chaos.',
+  },
+  {
+    id: 'r2',
+    name: 'Ananya Deshmukh',
+    origin: 'Bengaluru',
+    stayPeriod: 'Mar 2026',
+    nights: 5,
+    highlight: 'Real Kumaoni food & the secret Sattal trail',
+    quote:
+      'Most hill Airbnbs look aesthetic in photos and feel freezing or half-baked IRL. This place is the opposite — warm stone, proper linen, incredible bhatt ki churkani by the hearth, and spot-on local recommendations.',
+  },
+  {
+    id: 'r3',
+    name: 'Rohan Oberoi',
+    origin: 'New Delhi',
+    stayPeriod: 'Jan 2026',
+    nights: 3,
+    highlight: 'Easy Shatabdi weekend escape from Delhi',
+    quote:
+      'Caught the morning train to Kathgodam and was sipping chai on this veranda 45 minutes later. Watching the lights reflect across Bhimtal Lake with a real wood fireplace crackling behind us was peak winter.',
+  },
+];
+
+export const ARRIVAL_ROUTES = [
+  {
+    hub: 'Kathgodam Railway Station (KGM)',
+    distance: '22 km',
+    duration: '45 min drive',
+    notes: 'Direct Shatabdi & overnight trains from Delhi. We can send our regular local cab.',
+  },
+  {
+    hub: 'Pantnagar Airport (PGH)',
+    distance: '56 km',
+    duration: '1 hr 40 min',
+    notes: 'Short daily flights from Delhi & Dehradun with a scenic uphill drive.',
+  },
+  {
+    hub: 'Delhi NCR Road Trip (NH-9)',
+    distance: '302 km',
+    duration: '6 hr 30 min',
+    notes: 'Smooth highway run till Haldwani, then an easy 20 km mountain climb with private parking.',
+  },
+  {
+    hub: 'Nainital Mall Road (Optional Detour)',
+    distance: '21 km',
+    duration: '45 min drive',
+    notes: 'Visit for momos or boat rides, then escape back to Bhimtal’s peaceful lake views.',
+  },
+] as const;
+
+export const STAY_ADDONS: StayAddon[] = [
+  {
+    id: 'kathgodam-pickup',
+    label: 'Kathgodam Station Cab Pickup',
+    description: 'Private hill sedan waiting at the station exit straight to our gate.',
+    priceInr: 1400,
+    unit: 'per stay',
+  },
+  {
+    id: 'kumaoni-dinner',
+    label: 'Hearthside Kumaoni Thali Dinner (For 2)',
+    description: 'Home-cooked local dinner served hot in your suite with wood fire lit.',
+    priceInr: 950,
+    unit: 'per night',
+  },
+  {
+    id: 'sattal-birding',
+    label: 'Guided Sattal Forest & Birding Walk',
+    description: '3-hour morning trail through Sattal oak woods with a local naturalist & chai.',
+    priceInr: 2200,
+    unit: 'per stay',
+  },
+];
+
+export const SEASONS = [
+  {
+    season: 'Spring · Mar – May',
+    temp: '12°C – 24°C',
+    note: 'Blooming rhododendrons, sunny deck mornings, prime kayak weather.',
+  },
+  {
+    season: 'Monsoon · Jul – Sep',
+    temp: '16°C – 22°C',
+    note: 'Clouds literally drifting through the veranda, deep emerald hills, zero crowds.',
+  },
+  {
+    season: 'Autumn · Oct – Nov',
+    temp: '9°C – 20°C',
+    note: 'Crispest blue skies, sharpest mountain views, golden light every evening.',
+  },
+  {
+    season: 'Winter · Dec – Feb',
+    temp: '3°C – 14°C',
+    note: 'Sunny afternoons outdoors and wood-fireplace coziness after sunset.',
+  },
+] as const;
