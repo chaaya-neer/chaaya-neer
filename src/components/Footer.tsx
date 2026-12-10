@@ -1,4 +1,5 @@
-import { HOSTS } from '../data/propertyData';
+import { DEVELOPER, HOSTS } from '../data/propertyData';
+import { gmailComposeUrl, NEW_TAB, whatsappUrl } from '../lib/contactLinks';
 
 const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold';
@@ -61,7 +62,9 @@ export function Footer() {
               </p>
               <p className="font-mono text-xs">
                 <a
-                  href={`mailto:${HOSTS.email}`}
+                  href={gmailComposeUrl(HOSTS.email)}
+                  {...NEW_TAB}
+                  aria-label={`Email ${HOSTS.email} in Gmail (opens in a new tab)`}
                   className={`rounded-sm text-white/75 hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
                 >
                   {HOSTS.email}
@@ -69,7 +72,9 @@ export function Footer() {
               </p>
               <p className="font-mono text-xs tabular-nums text-white/75">
                 <a
-                  href={`tel:${HOSTS.phoneTel}`}
+                  href={whatsappUrl(HOSTS.phoneTel)}
+                  {...NEW_TAB}
+                  aria-label={`WhatsApp ${HOSTS.phoneDisplay} (opens in a new tab)`}
                   className={`rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
                 >
                   {HOSTS.phoneDisplay}
@@ -85,19 +90,39 @@ export function Footer() {
           <p className="font-mono tabular-nums">Uttarakhand Tourism Registered Homestay</p>
         </div>
 
-        <p className="pt-4 text-xs text-white/75">
-          Made by{' '}
+        <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-3 gap-y-1.5 text-xs text-white/75">
+          <p>
+            Made by{' '}
+            <a
+              href={DEVELOPER.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-semibold text-white underline decoration-white/30 underline-offset-4 rounded-sm hover:text-gold hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+            >
+              {DEVELOPER.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{' '}
+            with <span role="img" aria-label="love">❤️</span>
+          </p>
+          <span aria-hidden="true" className="hidden sm:inline text-white/40">·</span>
           <a
-            href="https://d4rkr0n1n.github.io/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`font-semibold text-white underline decoration-white/30 underline-offset-4 rounded-sm hover:text-gold hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+            href={whatsappUrl(DEVELOPER.phoneTel)}
+            {...NEW_TAB}
+            aria-label={`WhatsApp ${DEVELOPER.name} at ${DEVELOPER.phoneDisplay} (opens in a new tab)`}
+            className={`font-mono tabular-nums rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
           >
-            Mridul Roy
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>{' '}
-          with <span role="img" aria-label="love">❤️</span>
-        </p>
+            {DEVELOPER.phoneDisplay}
+          </a>
+          <span aria-hidden="true" className="hidden sm:inline text-white/40">·</span>
+          <a
+            href={gmailComposeUrl(DEVELOPER.email)}
+            {...NEW_TAB}
+            aria-label={`Email ${DEVELOPER.name} at ${DEVELOPER.email} in Gmail (opens in a new tab)`}
+            className={`font-mono rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
+          >
+            {DEVELOPER.email}
+          </a>
+        </div>
       </div>
     </footer>
   );

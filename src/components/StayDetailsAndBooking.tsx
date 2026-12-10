@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { ARRIVAL_ROUTES, GUEST_REVIEWS, HOSTS, STAY_ADDONS } from '../data/propertyData';
+import { gmailComposeUrl, NEW_TAB, whatsappUrl } from '../lib/contactLinks';
 
 const NIGHTLY_RATE_INR = 6800;
 const GST_RATE = 0.12;
@@ -285,7 +286,9 @@ export function StayDetailsAndBooking({
                   {HOSTS.host} (host) & {HOSTS.coHost} (co-host)
                   <br />
                   <a
-                    href={`tel:${HOSTS.phoneTel}`}
+                    href={whatsappUrl(HOSTS.phoneTel)}
+                    {...NEW_TAB}
+                    aria-label={`WhatsApp ${HOSTS.phoneDisplay} (opens in a new tab)`}
                     className="font-mono tabular-nums text-cobalt hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep"
                   >
                     {HOSTS.phoneDisplay}
@@ -741,9 +744,11 @@ export function StayDetailsAndBooking({
                 </button>
 
                 <p className="text-xs text-white/65 mt-4 leading-relaxed">
-                  No card needed now. Direct WhatsApp & email reply from {HOSTS.shortNames} within 3 hours. Questions first? Call{' '}
+                  No card needed now. Direct WhatsApp & email reply from {HOSTS.shortNames} within 3 hours. Questions first? WhatsApp{' '}
                   <a
-                    href={`tel:${HOSTS.phoneTel}`}
+                    href={whatsappUrl(HOSTS.phoneTel)}
+                    {...NEW_TAB}
+                    aria-label={`WhatsApp ${HOSTS.phoneDisplay} (opens in a new tab)`}
                     className="font-mono tabular-nums text-white underline decoration-white/30 underline-offset-2 hover:text-gold rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                   >
                     {HOSTS.phoneDisplay}

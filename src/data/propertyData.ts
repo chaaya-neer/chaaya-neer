@@ -560,6 +560,16 @@ export const HOSTS = {
   shortNames: 'Manash & Madhumita',
   email: 'chaayaneer@gmail.com',
   phoneDisplay: '+91 79807 89278',
-  /** E.164 format for tel: links. */
+  /** E.164 format; turned into a WhatsApp link by whatsappUrl(). */
   phoneTel: '+917980789278',
+} as const;
+
+/** Website credit shown at the bottom of the footer. */
+export const DEVELOPER = {
+  name: 'Mridul Roy',
+  url: 'https://d4rkr0n1n.github.io/',
+  email: 'midlry.mr@gmail.com',
+  phoneDisplay: '+91 94587 08036',
+  /** E.164 format; turned into a WhatsApp link by whatsappUrl(). */
+  phoneTel: '+919458708036',
 } as const;
