@@ -98,7 +98,7 @@ export const PROPERTY_SPECS = [
   { label: 'Altitude', value: '1,370 m', note: 'Mist literally drifts past the deck' },
   { label: 'Work Wi-Fi', value: '150 Mbps', note: 'Fiber + 24h power backup' },
   { label: 'Per Person', value: '₹3,400', note: 'Split for 2 · brekkie included' },
-  { label: 'To the Water', value: '6 min walk', note: 'Straight down to Bhimtal Lake' },
+  { label: 'To Bhimtal Lake', value: '≈ 2 km', note: 'As the crow flies · short drive' },
 ] as const;
 
 /**
@@ -237,7 +237,7 @@ export const ROOM_TABS: RoomTab[] = [
     id: 'chill',
     label: 'Night & Arrival',
     headline: 'Easy road access, zero mall-road traffic chaos',
-    copy: 'Tucked 220 meters above the quiet northern loop road — close enough to walk to the lake in six minutes, far enough that all you hear at night are crickets.',
+    copy: 'Tucked into the quiet Nishola hillside on the Bhowali range, about 2 km from Bhimtal Lake as the crow flies — close to the lakes, far enough that all you hear at night are crickets.',
     metricValue: '45 min',
     metricLabel: 'Drive from Kathgodam Railway Station',
     highlights: [
@@ -255,8 +255,8 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     name: 'Bhimtal Lake & Island',
     category: 'lakes',
     categoryLabel: 'Lakes & Kayaks',
-    distanceKm: '0.4 km',
-    travelTime: '6 min walk',
+    distanceKm: '≈ 2 km',
+    travelTime: 'Short drive',
     bestTime: '06:30 – 09:00',
     image: PROPERTY_IMAGES.bhimtalLake,
     summary:
@@ -269,8 +269,8 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     name: 'Sattal Forest Lakes',
     category: 'trails',
     categoryLabel: 'Forest & Trails',
-    distanceKm: '11.2 km',
-    travelTime: '25 min drive',
+    distanceKm: '≈ 1.5 km',
+    travelTime: 'Short drive',
     bestTime: '07:00 – 11:30',
     image: PROPERTY_IMAGES.sattal,
     summary:
@@ -283,8 +283,8 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     name: 'Naukuchiatal',
     category: 'lakes',
     categoryLabel: 'Lakes & Kayaks',
-    distanceKm: '4.5 km',
-    travelTime: '12 min drive',
+    distanceKm: '≈ 5.5 km',
+    travelTime: '15–20 min drive',
     bestTime: '15:30 – 18:00',
     image: PROPERTY_IMAGES.naukuchiatal,
     summary:
@@ -368,7 +368,7 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
       {
         time: '16:15',
         place: 'Bhimtal Embankment & Island Row',
-        detail: 'Stroll 6 minutes down to the jetty for a slow wooden rowboat loop around the central island as the light turns gold.',
+        detail: 'Head down to the Bhimtal jetty for a slow wooden rowboat loop around the central island as the light turns gold.',
       },
       {
         time: '18:00',
@@ -572,4 +572,16 @@ export const DEVELOPER = {
   phoneDisplay: '+91 94587 08036',
   /** E.164 format; turned into a WhatsApp link by whatsappUrl(). */
   phoneTel: '+919458708036',
+} as const;
+
+/** Where the stay is. Plus code 9G6W+32C (full: 7JXX9G6W+32C). */
+export const LOCATION = {
+  tagline: 'A-Frame Attic Cottage in Bhimtal',
+  locality: 'Nishola, Bhimtal',
+  range: 'Bhowali Range',
+  plusCode: '9G6W+32C',
+  address: '9G6W+32C, Nishola, Bhimtal, Bhowali Range, Uttarakhand 263136, India',
+  /** Centre of plus code 7JXX9G6W+32C. */
+  coordinates: '29.3602° N, 79.5450° E',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=7JXX9G6W%2B32C',
 } as const;

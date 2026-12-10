@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. `CLAUDE.md` and `GEMIN
 
 ## Project
 
-**Chaaya Neer: Bhimtal Lakeside Suite** is a single-page marketing and booking-enquiry site for a lakeside Airbnb suite in Bhimtal, Kumaon, Uttarakhand. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
+**Chaaya Neer: A-Frame Attic Cottage in Bhimtal** is a single-page marketing and booking-enquiry site for an A-frame attic cottage in Nishola, Bhimtal (Bhowali Range), Uttarakhand. The address, plus code and tagline live in `LOCATION` in `propertyData.ts`. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
 
 ## Stack
 

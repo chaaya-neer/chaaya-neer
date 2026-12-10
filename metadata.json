@@ -1,6 +1,6 @@
 {
-  "name": "Chaaya Neer — Bhimtal Lakeside Suite",
-  "description": "A stone-and-deodar Airbnb suite overlooking Bhimtal Lake in Kumaon, Uttarakhand, featuring private lake-view veranda, property gallery, and curated local attractions guide.",
+  "name": "Chaaya Neer — A-Frame Attic Cottage in Bhimtal",
+  "description": "A pine-panelled A-frame attic cottage in Nishola, Bhimtal (Bhowali Range), Uttarakhand, with a four-poster bedroom, loft lounge, kitchenette, photo tour and a guide to the nearby lakes.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

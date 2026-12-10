@@ -1,4 +1,4 @@
-import { DEVELOPER, HOSTS } from '../data/propertyData';
+import { DEVELOPER, HOSTS, LOCATION } from '../data/propertyData';
 import { gmailComposeUrl, NEW_TAB, whatsappUrl } from '../lib/contactLinks';
 
 const FOCUS_RING =
@@ -24,10 +24,17 @@ export function Footer() {
               Chaaya Neer
             </a>
             <p className="text-sm text-white/75 mt-3 max-w-[38ch] leading-relaxed">
-              Upper Lake Road, June Estate Ridge, Bhimtal, District Nainital, Uttarakhand 263136, India.
+              {LOCATION.address}
             </p>
-            <p className="text-xs font-mono tabular-nums text-gold mt-3">
-              29.3461° N, 79.5519° E · 1,370 m above sea level
+            <p className="text-xs font-mono tabular-nums mt-3">
+              <a
+                href={LOCATION.mapsUrl}
+                {...NEW_TAB}
+                className={`text-gold underline decoration-gold/40 underline-offset-4 rounded-sm hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+              >
+                {LOCATION.coordinates} · Open in Google Maps
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </p>
           </div>
 

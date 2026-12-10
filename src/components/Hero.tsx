@@ -3,7 +3,7 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { GALLERY_PHOTOS, PROPERTY_SPECS } from '../data/propertyData';
+import { GALLERY_PHOTOS, LOCATION, PROPERTY_SPECS } from '../data/propertyData';
 import { ResilientImage } from './ResilientImage';
 
 // The hero previews the first four photos of the tour; the rest live in the gallery.
@@ -45,12 +45,12 @@ export function Hero() {
           <div className="lg:col-span-5 flex flex-col justify-between py-1">
             <div>
               <p className="text-xs font-mono tracking-wide text-gold mb-5">
-                Bhimtal, Uttarakhand <span aria-hidden="true">/</span> 1,370 m{' '}
-                <span aria-hidden="true">/</span> Private Lake Suite
+                {LOCATION.locality} <span aria-hidden="true">/</span> {LOCATION.range}{' '}
+                <span aria-hidden="true">/</span> {LOCATION.tagline}
               </p>
 
               <h1 className="text-[clamp(2.4rem,4.3vw,3.7rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white mb-6">
-                Wake up above Bhimtal Lake, not another mall road.
+                Wake up in the pines above Bhimtal, not another mall road.
               </h1>
 
               <p className="text-[15px] sm:text-base leading-[1.65] text-white/80 max-w-[42ch] mb-8 tracking-[0.005em]">
