@@ -35,6 +35,8 @@ public/images/              Property and attraction JPGs, served at /images/...
 src/app/layout.tsx          Root layout: <html>, next/font setup, SEO/OG metadata
 src/app/page.tsx            Route "/" (server component) that renders <HomePage />
 src/app/globals.css         Tailwind import, @theme design tokens, base styles
+src/app/icon.jpeg           Favicon (Next.js file convention, auto-linked in <head>)
+src/app/apple-icon.jpeg     iOS home-screen icon (same logo)
 src/data/propertyData.ts    All content (types, gallery, room tabs, attractions, itinerary, pricing)
 src/components/
   HomePage.tsx              Client boundary: page composition + shared "saved spots" state
