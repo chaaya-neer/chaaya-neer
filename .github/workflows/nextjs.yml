@@ -63,7 +63,7 @@ jobs:
         # find it, which breaks under "type": "module". next.config.ts already sets
         # output: 'export' and reads PAGES_BASE_PATH (passed to the build step below).
       - name: Restore cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .next/cache
