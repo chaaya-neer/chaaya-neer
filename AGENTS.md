@@ -19,8 +19,8 @@ Guidance for AI coding agents working in this repository. `CLAUDE.md` and `GEMIN
 ```bash
 npm install        # install dependencies
 npm run dev        # Next dev server on http://localhost:3000 (binds 0.0.0.0)
-npm run build      # production build to .next/
-npm run start      # serve the production build on port 3000
+npm run build      # static export to out/ (output: 'export')
+npm run preview    # serve out/ on http://localhost:3000
 npm run lint       # type-check only (tsc --noEmit); there is no ESLint
 ```
 
@@ -29,12 +29,16 @@ There is no test runner. Treat `npm run lint` and `npm run build` as the checks 
 ## Layout
 
 ```
-next.config.ts              Next.js config
+next.config.ts              Next.js config: static export, basePath from PAGES_BASE_PATH
+.github/workflows/nextjs.yml  Builds on PRs; deploys out/ to GitHub Pages from main
+src/lib/assetPath.ts        Prefixes public/ URLs with the base path
 postcss.config.mjs          Tailwind v4 PostCSS plugin
 public/images/              Property and attraction JPGs, served at /images/...
 src/app/layout.tsx          Root layout: <html>, next/font setup, SEO/OG metadata
 src/app/page.tsx            Route "/" (server component) that renders <HomePage />
 src/app/globals.css         Tailwind import, @theme design tokens, base styles
+src/app/icon.jpeg           Favicon (Next.js file convention, auto-linked in <head>)
+src/app/apple-icon.jpeg     iOS home-screen icon (same logo)
 src/data/propertyData.ts    All content (types, gallery, room tabs, attractions, itinerary, pricing)
 src/components/
   HomePage.tsx              Client boundary: page composition + shared "saved spots" state
@@ -53,7 +57,7 @@ src/components/
 - **Hydration:** the page is prerendered at build time, so render output must not depend on the current time, `Math.random()` or `window`. Compute those in `useEffect` or in event handlers. See how `StayDetailsAndBooking.tsx` sets its default dates after mount.
 - **State:** `HomePage.tsx` owns `savedSpots` (string names) and passes it down along with toggle and remove callbacks. There is no router, global store or persistence.
 - **Styling:** use the Tailwind utilities generated from the theme tokens, for example `bg-canvas`, `text-ink` and `max-w-300`. Prefer the canonical class the Tailwind extension suggests over arbitrary values such as `bg-[var(--color-canvas)]` or `max-w-[1200px]`. Add new colors as tokens in `src/app/globals.css` `@theme` instead of hard-coding hex values. The fonts are `font-display` (Bricolage Grotesque), `font-sans` (Plus Jakarta Sans) and `font-mono` (IBM Plex Mono). They're loaded by `next/font` in `layout.tsx` as `--font-bricolage`, `--font-jakarta` and `--font-plex-mono`, and mapped in an `@theme inline` block. Add a new font in both places.
-- **Images:** they live in `public/images/` and are referenced as root-relative strings such as `'/images/...jpg'` in `propertyData.ts`. Render photos through `ResilientImage`, which is a plain `<img>` and not `next/image`.
+- **Images:** they live in `public/images/` and are referenced as root-relative strings such as `'/images/...jpg'` in `propertyData.ts`. Render photos through `ResilientImage`, which is a plain `<img>` and not `next/image`. **Wrap every `public/` URL in `assetPath()`** (see `PROPERTY_IMAGES`). The site deploys to GitHub Pages under `/chaaya-neer/`, and Next.js doesn't prefix raw `<img src>` strings, so an unwrapped `/images/...` path 404s in production.
 - **Visual design:** follow `DESIGN.md` for colors, type, spacing, components and motion. Read it before you build or restyle UI.
 - Components are named exports (`export function Hero`). `App` is the default export.
 - The `@/*` path alias maps to `src/`, for example `@/components/HomePage`.
@@ -64,9 +68,16 @@ src/components/
 - `.env.example` documents `GEMINI_API_KEY` and `APP_URL`. AI Studio injects both at runtime. Locally, put them in `.env.local`, which is gitignored along with every `.env*` file except `.env.example`.
 - Never commit real keys.
 
+## Deployment
+
+- GitHub Pages, via `.github/workflows/nextjs.yml`. A push to `main` builds and deploys. A pull request only builds.
+- The site is a static export, so there are no API routes, server actions, middleware or `next start`. If you need any of those, you have to move to another host first.
+- Don't put `static_site_generator: next` back into the `configure-pages` step. It generates a CommonJS `next.config.js` that crashes the build under `"type": "module"`. The workflow passes `PAGES_BASE_PATH` itself.
+- To reproduce the CI build locally, run `PAGES_BASE_PATH=/chaaya-neer npm run build`. In Git Bash, prefix it with `MSYS_NO_PATHCONV=1`, or the path gets rewritten.
+
 ## Gotchas
 
-- `@google/genai`, `express`, `dotenv` and `tsx` are leftovers from the AI Studio template. If you add server-side Gemini calls, use a Route Handler (`src/app/api/.../route.ts`) and read `process.env.GEMINI_API_KEY` there. Never expose the key to client components.
+- `@google/genai`, `express`, `dotenv` and `tsx` are leftovers from the AI Studio template. A static GitHub Pages site can't keep a secret. Server-side Gemini calls need a backend, such as a separate serverless function, or a move off static export to a host that runs Next.js Route Handlers. Never put `GEMINI_API_KEY` in client code or in a `NEXT_PUBLIC_*` variable.
 - The `clean` script uses `rm -rf`, which fails in plain Windows `cmd`. Use Git Bash or PowerShell's `Remove-Item`.
 
 <!-- BEGIN:nextjs-agent-rules -->
