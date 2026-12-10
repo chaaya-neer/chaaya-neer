@@ -56,13 +56,12 @@ jobs:
           node-version: "20"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          #
-          # You may remove this line if you want to manage the configuration yourself.
-          static_site_generator: next
+        # No `static_site_generator: next` here: that option only understands
+        # next.config.js and generates a CommonJS one (`module.exports`) when it can't
+        # find it, which breaks under "type": "module". next.config.ts already sets
+        # output: 'export' and reads PAGES_BASE_PATH (passed to the build step below).
       - name: Restore cache
         uses: actions/cache@v4
         with:
@@ -77,6 +76,10 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
+        env:
+          # e.g. "/chaaya-neer" for https://chaaya-neer.github.io/chaaya-neer/,
+          # or "" when a custom domain is configured.
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -84,6 +87,8 @@ jobs:
 
   # Deployment job
   deploy:
+    # Pull requests only verify that the site builds; deploy from main only.
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

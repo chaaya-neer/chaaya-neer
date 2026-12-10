@@ -19,4 +19,6 @@ View your app in AI Studio: https://ai.studio/apps/f73a9a74-99e2-4d13-90ae-31eb3
 3. Run the app:
    `npm run dev` (then open http://localhost:3000)
 
-To build and serve a production build, run `npm run build` and then `npm start`.
+To build the static site into `out/` and preview it, run `npm run build` and then `npm run preview`.
+
+Pushes to `main` deploy to GitHub Pages through `.github/workflows/nextjs.yml`.

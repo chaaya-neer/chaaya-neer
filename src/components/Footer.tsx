@@ -79,6 +79,20 @@ export function Footer() {
           <p suppressHydrationWarning>© {new Date().getFullYear()} Chaaya Neer, Bhimtal.</p>
           <p className="font-mono tabular-nums">Uttarakhand Tourism Registered Homestay</p>
         </div>
+
+        <p className="pt-4 text-xs text-white/75">
+          Made by{' '}
+          <a
+            href="https://d4rkr0n1n.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`font-semibold text-white underline decoration-white/30 underline-offset-4 rounded-sm hover:text-gold hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+          >
+            Mridul Roy
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{' '}
+          with <span role="img" aria-label="love">❤️</span>
+        </p>
       </div>
     </footer>
   );

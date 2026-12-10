@@ -1,3 +1,5 @@
+import { assetPath } from '../lib/assetPath';
+
 export type AttractionCategory = 'all' | 'lakes' | 'trails' | 'heritage';
 
 export interface GalleryPhoto {
@@ -77,12 +79,12 @@ export interface StayAddon {
 }
 
 export const PROPERTY_IMAGES = {
-  veranda: '/images/hero_bhimtal_veranda_1796907737328.jpg',
-  bedroom: '/images/suite_king_bedroom_1796907735624.jpg',
-  hearth: '/images/suite_reading_hearth_1796907736818.jpg',
-  bhimtalLake: '/images/attraction_bhimtal_lake_1796907737266.jpg',
-  sattal: '/images/attraction_sattal_forest_1796907743626.jpg',
-  naukuchiatal: '/images/attraction_naukuchiatal_lake_1796907742136.jpg',
+  veranda: assetPath('/images/hero_bhimtal_veranda_1796907737328.jpg'),
+  bedroom: assetPath('/images/suite_king_bedroom_1796907735624.jpg'),
+  hearth: assetPath('/images/suite_reading_hearth_1796907736818.jpg'),
+  bhimtalLake: assetPath('/images/attraction_bhimtal_lake_1796907737266.jpg'),
+  sattal: assetPath('/images/attraction_sattal_forest_1796907743626.jpg'),
+  naukuchiatal: assetPath('/images/attraction_naukuchiatal_lake_1796907742136.jpg'),
 } as const;
 
 export const PROPERTY_SPECS = [
