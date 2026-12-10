@@ -23,9 +23,9 @@ const plexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-const title = 'Chaaya Neer — Bhimtal Lakeside Suite';
+const title = 'Chaaya Neer — A-Frame Attic Cottage in Bhimtal';
 const description =
-  'A stone-and-deodar Airbnb suite overlooking Bhimtal Lake in Kumaon, Uttarakhand, featuring private lake-view veranda, property gallery, and curated local attractions guide.';
+  'A pine-panelled A-frame attic cottage in Nishola, Bhimtal (Bhowali Range), Uttarakhand, with a four-poster bedroom, loft lounge, kitchenette, photo tour and a guide to the nearby lakes.';
 
 export const metadata: Metadata = {
   title,

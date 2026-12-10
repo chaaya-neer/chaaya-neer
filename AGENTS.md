@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. `CLAUDE.md` and `GEMIN
 
 ## Project
 
-**Chaaya Neer: Bhimtal Lakeside Suite** is a single-page marketing and booking-enquiry site for a lakeside Airbnb suite in Bhimtal, Kumaon, Uttarakhand. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
+**Chaaya Neer: A-Frame Attic Cottage in Bhimtal** is a single-page marketing and booking-enquiry site for an A-frame attic cottage in Nishola, Bhimtal (Bhowali Range), Uttarakhand. The address, plus code and tagline live in `LOCATION` in `propertyData.ts`. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
 
 ## Stack
 
@@ -33,7 +33,8 @@ next.config.ts              Next.js config: static export, basePath from PAGES_B
 .github/workflows/nextjs.yml  Builds on PRs; deploys out/ to GitHub Pages from main
 src/lib/assetPath.ts        Prefixes public/ URLs with the base path
 postcss.config.mjs          Tailwind v4 PostCSS plugin
-public/images/              Property and attraction JPGs, served at /images/...
+public/images/suite/         Real photos of the suite (resized to ≤1600 px, metadata stripped)
+public/images/attractions/   Photos of nearby attractions
 src/app/layout.tsx          Root layout: <html>, next/font setup, SEO/OG metadata
 src/app/page.tsx            Route "/" (server component) that renders <HomePage />
 src/app/globals.css         Tailwind import, @theme design tokens, base styles
@@ -59,6 +60,7 @@ src/components/
 - **Styling:** use the Tailwind utilities generated from the theme tokens, for example `bg-canvas`, `text-ink` and `max-w-300`. Prefer the canonical class the Tailwind extension suggests over arbitrary values such as `bg-[var(--color-canvas)]` or `max-w-[1200px]`. Add new colors as tokens in `src/app/globals.css` `@theme` instead of hard-coding hex values. The fonts are `font-display` (Bricolage Grotesque), `font-sans` (Plus Jakarta Sans) and `font-mono` (IBM Plex Mono). They're loaded by `next/font` in `layout.tsx` as `--font-bricolage`, `--font-jakarta` and `--font-plex-mono`, and mapped in an `@theme inline` block. Add a new font in both places.
 - **Images:** they live in `public/images/` and are referenced as root-relative strings such as `'/images/...jpg'` in `propertyData.ts`. Render photos through `ResilientImage`, which is a plain `<img>` and not `next/image`. **Wrap every `public/` URL in `assetPath()`** (see `PROPERTY_IMAGES`). The site deploys to GitHub Pages under `/chaaya-neer/`, and Next.js doesn't prefix raw `<img src>` strings, so an unwrapped `/images/...` path 404s in production.
 - **Visual design:** follow `DESIGN.md` for colors, type, spacing, components and motion. Read it before you build or restyle UI.
+- **Contact links:** phone numbers open a WhatsApp chat and emails open Gmail compose, both in a new tab. Build them with `whatsappUrl()`, `gmailComposeUrl()` and `NEW_TAB` from `src/lib/contactLinks.ts`, not with `tel:` or `mailto:`. Contact details live in `HOSTS` and `DEVELOPER` in `propertyData.ts`.
 - Components are named exports (`export function Hero`). `App` is the default export.
 - The `@/*` path alias maps to `src/`, for example `@/components/HomePage`.
 - Keep the `metadata` export in `src/app/layout.tsx` in sync with `metadata.json` when the property name or description changes.

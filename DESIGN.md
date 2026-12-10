@@ -114,4 +114,4 @@ The `motion` library (`motion/react`) handles animation. Keep it quick and purpo
 
 ## Voice (UI copy)
 
-The copy is warm, direct and specific, written like a host talking: "Wake up above Bhimtal Lake, not another mall road." Use concrete details (150 Mbps fiber, 1,370 m, Kumaoni breakfast) instead of adjectives. CTAs are verbs plus an outcome ("Estimate Your Trip", "Lock Your Dates"). All copy lives in `src/data/propertyData.ts`.
+The copy is warm, direct and specific, written like a host talking: "Wake up in the pines above Bhimtal, not another mall road." Use concrete details (150 Mbps fiber, 1,370 m, Kumaoni breakfast) instead of adjectives. CTAs are verbs plus an outcome ("Estimate Your Trip", "Lock Your Dates"). All copy lives in `src/data/propertyData.ts`.

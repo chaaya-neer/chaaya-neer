@@ -79,51 +79,114 @@ export interface StayAddon {
 }
 
 export const PROPERTY_IMAGES = {
-  veranda: assetPath('/images/hero_bhimtal_veranda_1796907737328.jpg'),
-  bedroom: assetPath('/images/suite_king_bedroom_1796907735624.jpg'),
-  hearth: assetPath('/images/suite_reading_hearth_1796907736818.jpg'),
-  bhimtalLake: assetPath('/images/attraction_bhimtal_lake_1796907737266.jpg'),
-  sattal: assetPath('/images/attraction_sattal_forest_1796907743626.jpg'),
-  naukuchiatal: assetPath('/images/attraction_naukuchiatal_lake_1796907742136.jpg'),
+  // Real photos of the suite (public/images/suite/)
+  suiteOverview: assetPath('/images/suite/suite-overview.jpg'),
+  bedroom: assetPath('/images/suite/four-poster-bedroom.jpg'),
+  loft: assetPath('/images/suite/loft-lounge.jpg'),
+  kitchenette: assetPath('/images/suite/kitchenette.jpg'),
+  teaCorner: assetPath('/images/suite/tea-coffee-corner.jpg'),
+  windowNook: assetPath('/images/suite/window-nook.jpg'),
+  dressingTable: assetPath('/images/suite/dressing-table.jpg'),
+  stairs: assetPath('/images/suite/stairs-to-loft.jpg'),
+  // Nearby attractions (public/images/attractions/)
+  bhimtalLake: assetPath('/images/attractions/bhimtal-lake.jpg'),
+  sattal: assetPath('/images/attractions/sattal-forest.jpg'),
+  naukuchiatal: assetPath('/images/attractions/naukuchiatal-lake.jpg'),
 } as const;
 
 export const PROPERTY_SPECS = [
   { label: 'Altitude', value: '1,370 m', note: 'Mist literally drifts past the deck' },
   { label: 'Work Wi-Fi', value: '150 Mbps', note: 'Fiber + 24h power backup' },
   { label: 'Per Person', value: '₹3,400', note: 'Split for 2 · brekkie included' },
-  { label: 'To the Water', value: '6 min walk', note: 'Straight down to Bhimtal Lake' },
+  { label: 'To Bhimtal Lake', value: '≈ 2 km', note: 'As the crow flies · short drive' },
 ] as const;
 
+/**
+ * Photo tour of the suite. Order matters:
+ * - [0..3] are the Hero preview tabs (the first one is the default hero image),
+ * - [1] and [2] fill the two large tiles of the SuiteShowcase gallery,
+ * - all of them appear in the fullscreen lightbox tour.
+ */
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'veranda',
-    src: PROPERTY_IMAGES.veranda,
-    shortLabel: 'Lake Deck',
-    title: 'Private Lake-View Veranda',
-    area: '180 sq ft · South-West Facing',
-    vibeLine: 'Golden hour chai hits completely different out here.',
+    id: 'suite',
+    src: PROPERTY_IMAGES.suiteOverview,
+    shortLabel: 'The Suite',
+    title: 'The A-Frame Attic Suite',
+    area: 'Main floor · Bed, desk & stairs to the loft',
+    vibeLine: 'Pine-panelled from floor to the pitched roof, lit warm after dark.',
     caption:
-      'Cantilevered right above terraced oak trees with zero blocking rooftops, a woven wool daybed, and unobstructed views over Bhimtal Lake.',
+      'The whole space at a glance: a draped four-poster bed under the vaulted pine ceiling, a lit under-stair shelf, and wooden stairs climbing to the loft.',
   },
   {
     id: 'bedroom',
     src: PROPERTY_IMAGES.bedroom,
-    shortLabel: 'King Suite',
-    title: 'Stone & Deodar King Bedroom',
-    area: '320 sq ft · Full Upper Floor',
-    vibeLine: 'Real mountain stone walls, cedar beams, crisp hotel-grade linen.',
+    shortLabel: 'Bedroom',
+    title: 'Four-Poster Bedroom',
+    area: 'Main floor · Canopy bed & dressing table',
+    vibeLine: 'Sheer canopy drapes, fairy lights and a chandelier overhead.',
     caption:
-      'Restored Kumaoni stone masonry paired with tall teak French doors that swing wide open to morning birdsong and pine air.',
+      'A four-poster bed wrapped in sheer white drapes, with a lit dressing table and two chairs across the room.',
   },
   {
-    id: 'hearth',
-    src: PROPERTY_IMAGES.hearth,
-    shortLabel: 'Hearth & Desk',
-    title: 'Wood Fireplace & Work Nook',
-    area: '140 sq ft · Corner Study',
-    vibeLine: 'Zoom calls by morning, real oak wood fire by 8 PM.',
+    id: 'loft',
+    src: PROPERTY_IMAGES.loft,
+    shortLabel: 'Loft',
+    title: 'Loft Lounge',
+    area: 'Upper floor · Under the A-frame peak',
+    vibeLine: 'A shaggy rug and a pile of cushions tucked under the roof beams.',
     caption:
-      'A proper solid-teak desk facing misty pine ridges for remote workdays, right next to a crackling stone hearth for cold Kumaon nights.',
+      'Up the stairs, a cosy lounge loft right under the roof peak, laid with a deep shag rug, bolsters and cushions.',
+  },
+  {
+    id: 'kitchenette',
+    src: PROPERTY_IMAGES.kitchenette,
+    shortLabel: 'Kitchenette',
+    title: 'Kitchenette',
+    area: 'Main floor · Two-burner stove & chimney',
+    vibeLine: 'Cook a quick Maggi at midnight without leaving the suite.',
+    caption:
+      'A wooden kitchenette with a two-burner gas stove, an extractor chimney, a dish rack and cabinets for crockery.',
+  },
+  {
+    id: 'tea-corner',
+    src: PROPERTY_IMAGES.teaCorner,
+    shortLabel: 'Tea Corner',
+    title: 'Tea & Coffee Corner',
+    area: 'Main floor · Kettle, cups & snacks',
+    vibeLine: 'Chai on demand, any hour of the day.',
+    caption:
+      'An electric kettle, a flask, mugs, wine glasses and a tray of snacks, tea and coffee, set out and ready to go.',
+  },
+  {
+    id: 'window-nook',
+    src: PROPERTY_IMAGES.windowNook,
+    shortLabel: 'Window Nook',
+    title: 'Window Nook',
+    area: 'Under the eaves · Floor cushions',
+    vibeLine: 'Curl up by the window with a book and a blanket.',
+    caption:
+      'A low floor bed and cushions beneath a curtained window, tucked into the slope of the A-frame roof.',
+  },
+  {
+    id: 'dressing-table',
+    src: PROPERTY_IMAGES.dressingTable,
+    shortLabel: 'Dressing Table',
+    title: 'Dressing Table',
+    area: 'Main floor · Mirror & seating',
+    vibeLine: 'A proper mirror, good light and somewhere to sit.',
+    caption:
+      'A wooden dressing table with a framed mirror and a warm pendant lamp, plus two cushioned chairs.',
+  },
+  {
+    id: 'stairs',
+    src: PROPERTY_IMAGES.stairs,
+    shortLabel: 'Stairs',
+    title: 'Stairs to the Loft',
+    area: 'Main floor → loft',
+    vibeLine: 'Solid wooden steps up to the lounge under the roof.',
+    caption:
+      'A steep wooden staircase alongside the bed leads up to the loft lounge.',
   },
 ];
 
@@ -174,7 +237,7 @@ export const ROOM_TABS: RoomTab[] = [
     id: 'chill',
     label: 'Night & Arrival',
     headline: 'Easy road access, zero mall-road traffic chaos',
-    copy: 'Tucked 220 meters above the quiet northern loop road — close enough to walk to the lake in six minutes, far enough that all you hear at night are crickets.',
+    copy: 'Tucked into the quiet Nishola hillside on the Bhowali range, about 2 km from Bhimtal Lake as the crow flies — close to the lakes, far enough that all you hear at night are crickets.',
     metricValue: '45 min',
     metricLabel: 'Drive from Kathgodam Railway Station',
     highlights: [
@@ -192,8 +255,8 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     name: 'Bhimtal Lake & Island',
     category: 'lakes',
     categoryLabel: 'Lakes & Kayaks',
-    distanceKm: '0.4 km',
-    travelTime: '6 min walk',
+    distanceKm: '≈ 2 km',
+    travelTime: 'Short drive',
     bestTime: '06:30 – 09:00',
     image: PROPERTY_IMAGES.bhimtalLake,
     summary:
@@ -206,8 +269,8 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     name: 'Sattal Forest Lakes',
     category: 'trails',
     categoryLabel: 'Forest & Trails',
-    distanceKm: '11.2 km',
-    travelTime: '25 min drive',
+    distanceKm: '≈ 1.5 km',
+    travelTime: 'Short drive',
     bestTime: '07:00 – 11:30',
     image: PROPERTY_IMAGES.sattal,
     summary:
@@ -220,8 +283,8 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     name: 'Naukuchiatal',
     category: 'lakes',
     categoryLabel: 'Lakes & Kayaks',
-    distanceKm: '4.5 km',
-    travelTime: '12 min drive',
+    distanceKm: '≈ 5.5 km',
+    travelTime: '15–20 min drive',
     bestTime: '15:30 – 18:00',
     image: PROPERTY_IMAGES.naukuchiatal,
     summary:
@@ -305,7 +368,7 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
       {
         time: '16:15',
         place: 'Bhimtal Embankment & Island Row',
-        detail: 'Stroll 6 minutes down to the jetty for a slow wooden rowboat loop around the central island as the light turns gold.',
+        detail: 'Head down to the Bhimtal jetty for a slow wooden rowboat loop around the central island as the light turns gold.',
       },
       {
         time: '18:00',
@@ -488,3 +551,37 @@ export const DEFAULT_SAVED_SPOT_IDS = ['bhimtal-lake'] as const;
 export const DEFAULT_SAVED_SPOTS: string[] = FEATURED_ATTRACTIONS.filter((spot) =>
   (DEFAULT_SAVED_SPOT_IDS as readonly string[]).includes(spot.id)
 ).map((spot) => spot.name);
+
+/** Who runs the stay. Used in the footer, the house-details list and the booking form. */
+export const HOSTS = {
+  host: 'Manash Kumar Roy',
+  coHost: 'Madhumita Roy',
+  /** First names, for friendly copy such as "Manash & Madhumita usually reply…". */
+  shortNames: 'Manash & Madhumita',
+  email: 'chaayaneer@gmail.com',
+  phoneDisplay: '+91 79807 89278',
+  /** E.164 format; turned into a WhatsApp link by whatsappUrl(). */
+  phoneTel: '+917980789278',
+} as const;
+
+/** Website credit shown at the bottom of the footer. */
+export const DEVELOPER = {
+  name: 'Mridul Roy',
+  url: 'https://d4rkr0n1n.github.io/',
+  email: 'midlry.mr@gmail.com',
+  phoneDisplay: '+91 94587 08036',
+  /** E.164 format; turned into a WhatsApp link by whatsappUrl(). */
+  phoneTel: '+919458708036',
+} as const;
+
+/** Where the stay is. Plus code 9G6W+32C (full: 7JXX9G6W+32C). */
+export const LOCATION = {
+  tagline: 'A-Frame Attic Cottage in Bhimtal',
+  locality: 'Nishola, Bhimtal',
+  range: 'Bhowali Range',
+  plusCode: '9G6W+32C',
+  address: '9G6W+32C, Nishola, Bhimtal, Bhowali Range, Uttarakhand 263136, India',
+  /** Centre of plus code 7JXX9G6W+32C. */
+  coordinates: '29.3602° N, 79.5450° E',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=7JXX9G6W%2B32C',
+} as const;

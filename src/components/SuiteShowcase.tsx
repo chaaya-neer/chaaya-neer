@@ -119,10 +119,10 @@ export function SuiteShowcase() {
             <div className="bg-oak-deep text-white rounded-2xl p-6 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-mono text-gold mb-1">
-                  Fullscreen Gallery · 3 Spaces
+                  Fullscreen Gallery · {GALLERY_PHOTOS.length} Photos
                 </p>
                 <p className="font-display text-lg font-bold leading-snug">
-                  Tour the deck, king loft & fireplace nook
+                  Tour the bedroom, loft, kitchenette & tea corner
                 </p>
               </div>
               <button
@@ -269,7 +269,7 @@ export function SuiteShowcase() {
             <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
                 <p className="text-xs font-mono tabular-nums text-gold mb-1">
-                  0{lightboxIndex + 1} / 0{GALLERY_PHOTOS.length} · {activePhoto.area}
+                  {String(lightboxIndex + 1).padStart(2, '0')} / {String(GALLERY_PHOTOS.length).padStart(2, '0')} · {activePhoto.area}
                 </p>
                 <h4 className="font-display text-2xl font-bold text-white">
                   {activePhoto.title}

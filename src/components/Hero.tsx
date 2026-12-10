@@ -3,8 +3,11 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { GALLERY_PHOTOS, PROPERTY_SPECS } from '../data/propertyData';
+import { GALLERY_PHOTOS, LOCATION, PROPERTY_SPECS } from '../data/propertyData';
 import { ResilientImage } from './ResilientImage';
+
+// The hero previews the first four photos of the tour; the rest live in the gallery.
+const HERO_PHOTOS = GALLERY_PHOTOS.slice(0, 4);
 
 const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
@@ -16,12 +19,12 @@ const pad2 = (value: number) => String(value).padStart(2, '0');
 export function Hero() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const activeSlide = GALLERY_PHOTOS[activeSlideIndex];
+  const activeSlide = HERO_PHOTOS[activeSlideIndex];
 
   // WAI-ARIA tabs pattern: arrow keys move between tabs (wrapping), Home/End jump
   // to the ends, and only the selected tab sits in the Tab order.
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const count = GALLERY_PHOTOS.length;
+    const count = HERO_PHOTOS.length;
     let next: number | null = null;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (activeSlideIndex + 1) % count;
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (activeSlideIndex - 1 + count) % count;
@@ -42,12 +45,12 @@ export function Hero() {
           <div className="lg:col-span-5 flex flex-col justify-between py-1">
             <div>
               <p className="text-xs font-mono tracking-wide text-gold mb-5">
-                Bhimtal, Uttarakhand <span aria-hidden="true">/</span> 1,370 m{' '}
-                <span aria-hidden="true">/</span> Private Lake Suite
+                {LOCATION.locality} <span aria-hidden="true">/</span> {LOCATION.range}{' '}
+                <span aria-hidden="true">/</span> {LOCATION.tagline}
               </p>
 
               <h1 className="text-[clamp(2.4rem,4.3vw,3.7rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white mb-6">
-                Wake up above Bhimtal Lake, not another mall road.
+                Wake up in the pines above Bhimtal, not another mall road.
               </h1>
 
               <p className="text-[15px] sm:text-base leading-[1.65] text-white/80 max-w-[42ch] mb-8 tracking-[0.005em]">
@@ -82,7 +85,7 @@ export function Hero() {
                   aria-labelledby="hero-room-tabs-label"
                   className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-white/8 rounded-xl border border-white/12"
                 >
-                  {GALLERY_PHOTOS.map((photo, index) => {
+                  {HERO_PHOTOS.map((photo, index) => {
                     const isSelected = index === activeSlideIndex;
                     return (
                       <button
@@ -150,7 +153,7 @@ export function Hero() {
 
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent p-5 sm:p-6">
                 <p className="text-xs font-mono tabular-nums text-gold mb-1">
-                  {pad2(activeSlideIndex + 1)} / {pad2(GALLERY_PHOTOS.length)} · {activeSlide.area}
+                  {pad2(activeSlideIndex + 1)} / {pad2(HERO_PHOTOS.length)} · {activeSlide.area}
                 </p>
                 <p className="font-display text-xl sm:text-2xl font-bold text-white leading-tight">
                   {activeSlide.title}

@@ -1,3 +1,6 @@
+import { DEVELOPER, HOSTS, LOCATION } from '../data/propertyData';
+import { gmailComposeUrl, NEW_TAB, whatsappUrl } from '../lib/contactLinks';
+
 const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold';
 
@@ -7,10 +10,6 @@ const FOOTER_LINKS = [
   { href: '#attractions', label: 'Bhimtal Bucket List' },
   { href: '#reserve', label: 'Trip Calculator' },
 ] as const;
-
-const HOST_EMAIL = 'stays@chaayaneerbhimtal.in';
-const HOST_PHONE_DISPLAY = '+91 94120 48219';
-const HOST_PHONE_TEL = '+919412048219';
 
 export function Footer() {
   return (
@@ -25,10 +24,17 @@ export function Footer() {
               Chaaya Neer
             </a>
             <p className="text-sm text-white/75 mt-3 max-w-[38ch] leading-relaxed">
-              Upper Lake Road, June Estate Ridge, Bhimtal, District Nainital, Uttarakhand 263136, India.
+              {LOCATION.address}
             </p>
-            <p className="text-xs font-mono tabular-nums text-gold mt-3">
-              29.3461° N, 79.5519° E · 1,370 m above sea level
+            <p className="text-xs font-mono tabular-nums mt-3">
+              <a
+                href={LOCATION.mapsUrl}
+                {...NEW_TAB}
+                className={`text-gold underline decoration-gold/40 underline-offset-4 rounded-sm hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+              >
+                {LOCATION.coordinates} · Open in Google Maps
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </p>
           </div>
 
@@ -53,21 +59,32 @@ export function Footer() {
           <div className="md:col-span-4">
             <p className="text-xs font-mono text-white/75 mb-3">Direct Host Line</p>
             <address className="not-italic space-y-2 text-sm text-white/85">
-              <p className="font-semibold text-white">Vikram & Kavita Bisht</p>
+              <p>
+                <span className="text-white/75">Host:</span>{' '}
+                <span className="font-semibold text-white">{HOSTS.host}</span>
+              </p>
+              <p>
+                <span className="text-white/75">Co-host:</span>{' '}
+                <span className="font-semibold text-white">{HOSTS.coHost}</span>
+              </p>
               <p className="font-mono text-xs">
                 <a
-                  href={`mailto:${HOST_EMAIL}`}
+                  href={gmailComposeUrl(HOSTS.email)}
+                  {...NEW_TAB}
+                  aria-label={`Email ${HOSTS.email} in Gmail (opens in a new tab)`}
                   className={`rounded-sm text-white/75 hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
                 >
-                  {HOST_EMAIL}
+                  {HOSTS.email}
                 </a>
               </p>
               <p className="font-mono text-xs tabular-nums text-white/75">
                 <a
-                  href={`tel:${HOST_PHONE_TEL}`}
+                  href={whatsappUrl(HOSTS.phoneTel)}
+                  {...NEW_TAB}
+                  aria-label={`WhatsApp ${HOSTS.phoneDisplay} (opens in a new tab)`}
                   className={`rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
                 >
-                  {HOST_PHONE_DISPLAY}
+                  {HOSTS.phoneDisplay}
                 </a>{' '}
                 · 08:00 – 20:00 IST
               </p>
@@ -80,19 +97,39 @@ export function Footer() {
           <p className="font-mono tabular-nums">Uttarakhand Tourism Registered Homestay</p>
         </div>
 
-        <p className="pt-4 text-xs text-white/75">
-          Made by{' '}
+        <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-3 gap-y-1.5 text-xs text-white/75">
+          <p>
+            Made by{' '}
+            <a
+              href={DEVELOPER.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-semibold text-white underline decoration-white/30 underline-offset-4 rounded-sm hover:text-gold hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+            >
+              {DEVELOPER.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{' '}
+            with <span role="img" aria-label="love">❤️</span>
+          </p>
+          <span aria-hidden="true" className="hidden sm:inline text-white/40">·</span>
           <a
-            href="https://d4rkr0n1n.github.io/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`font-semibold text-white underline decoration-white/30 underline-offset-4 rounded-sm hover:text-gold hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+            href={whatsappUrl(DEVELOPER.phoneTel)}
+            {...NEW_TAB}
+            aria-label={`WhatsApp ${DEVELOPER.name} at ${DEVELOPER.phoneDisplay} (opens in a new tab)`}
+            className={`font-mono tabular-nums rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
           >
-            Mridul Roy
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>{' '}
-          with <span role="img" aria-label="love">❤️</span>
-        </p>
+            {DEVELOPER.phoneDisplay}
+          </a>
+          <span aria-hidden="true" className="hidden sm:inline text-white/40">·</span>
+          <a
+            href={gmailComposeUrl(DEVELOPER.email)}
+            {...NEW_TAB}
+            aria-label={`Email ${DEVELOPER.name} at ${DEVELOPER.email} in Gmail (opens in a new tab)`}
+            className={`font-mono rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
+          >
+            {DEVELOPER.email}
+          </a>
+        </div>
       </div>
     </footer>
   );
