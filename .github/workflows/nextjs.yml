@@ -55,7 +55,7 @@ jobs:
           cache: ${{ steps.detect-package-manager.outputs.manager }}
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         # No `static_site_generator: next` here: that option only understands
         # next.config.js and generates a CommonJS one (`module.exports`) when it can't
         # find it, which breaks under "type": "module". next.config.ts already sets
