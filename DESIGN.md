@@ -15,6 +15,8 @@ Always reference colors by token through Tailwind's generated utilities, for exa
 | `--color-canvas` | `#fbf7ec` | Page background, input fill (warm cream) |
 | `--color-surface` | `#ffffff` | Cards, panels, form container |
 | `--color-surface-tint` | `#f4ecd6` | Alternate section background (Bhimtal guide), pale gold |
+| `--color-parchment` | `#f8f2e2` | Middle stop of the image-fallback gradient |
+| `--color-parchment-deep` | `#ecdfbf` | End stop of the image-fallback gradient |
 | `--color-oak-deep` | `#1c1812` | Header, hero, footer, active tab pill, focus outline on light backgrounds |
 | `--color-oak-mid` | `#2a251c` | Image placeholders on dark backgrounds |
 | `--color-ink` | `#1d1a14` | Primary text and headings (the logo's lettering) |
@@ -34,7 +36,7 @@ Usage rules:
 - **Cobalt is the light-surface accent.** Use it for small labels, numbers and links, never for large fills or primary buttons.
 - **Text on oak** uses white at different opacities: `text-white` for headings, `/80` to `/85` for body, `/60` to `/75` for meta. Dividers on oak are `border-white/10` to `/15`, and translucent fills are `bg-white/8` to `/10`.
 - **Errors** currently use Tailwind's `text-red-700`. Prefer that, or add a `--color-danger` token if errors spread further.
-- Two raw hex values remain, both warm-tinted to match: the `ResilientImage` fallback gradient (`from-surface-tint` → `#f8f2e2` → `#ecdfbf`) and the lightbox overlay (`#120f0a/94`). Move them to tokens if they spread.
+- One raw hex value remains: the lightbox overlay (`#120f0a/94`) in `SuiteShowcase.tsx`. Move it to a token if it spreads. The `ResilientImage` fallback gradient now uses `from-surface-tint via-parchment to-parchment-deep`.
 
 ## Typography
 

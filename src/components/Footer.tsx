@@ -1,3 +1,17 @@
+const FOCUS_RING =
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold';
+
+const FOOTER_LINKS = [
+  { href: '#suite', label: 'The Room' },
+  { href: '#gallery', label: 'Photo Tour' },
+  { href: '#attractions', label: 'Bhimtal Bucket List' },
+  { href: '#reserve', label: 'Trip Calculator' },
+] as const;
+
+const HOST_EMAIL = 'stays@chaayaneerbhimtal.in';
+const HOST_PHONE_DISPLAY = '+91 94120 48219';
+const HOST_PHONE_TEL = '+919412048219';
+
 export function Footer() {
   return (
     <footer className="bg-oak-deep text-white py-14 lg:py-16 border-t border-white/10">
@@ -6,7 +20,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <a
               href="#top"
-              className="font-display text-2xl font-extrabold text-white tracking-tight"
+              className={`font-display text-2xl font-extrabold text-white tracking-tight rounded-sm ${FOCUS_RING}`}
             >
               Chaaya Neer
             </a>
@@ -18,47 +32,50 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-3">
-            <p className="text-xs font-mono text-white/55 mb-3">Jump To</p>
+          <nav aria-labelledby="footer-jump-to" className="md:col-span-3">
+            <p id="footer-jump-to" className="text-xs font-mono text-white/75 mb-3">
+              Jump To
+            </p>
             <ul className="space-y-2 text-sm text-white/80">
-              <li>
-                <a href="#suite" className="hover:text-gold transition-colors">
-                  The Room
-                </a>
-              </li>
-              <li>
-                <a href="#gallery" className="hover:text-gold transition-colors">
-                  Photo Tour
-                </a>
-              </li>
-              <li>
-                <a href="#attractions" className="hover:text-gold transition-colors">
-                  Bhimtal Bucket List
-                </a>
-              </li>
-              <li>
-                <a href="#reserve" className="hover:text-gold transition-colors">
-                  Trip Calculator
-                </a>
-              </li>
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={`rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
           <div className="md:col-span-4">
-            <p className="text-xs font-mono text-white/55 mb-3">Direct Host Line</p>
-            <ul className="space-y-2 text-sm text-white/85">
-              <li className="font-semibold text-white">Vikram & Kavita Bisht</li>
-              <li className="font-mono text-xs tabular-nums text-white/75">
-                stays@chaayaneerbhimtal.in
-              </li>
-              <li className="font-mono text-xs tabular-nums text-white/75">
-                +91 94120 48219 · 08:00 – 20:00 IST
-              </li>
-            </ul>
+            <p className="text-xs font-mono text-white/75 mb-3">Direct Host Line</p>
+            <address className="not-italic space-y-2 text-sm text-white/85">
+              <p className="font-semibold text-white">Vikram & Kavita Bisht</p>
+              <p className="font-mono text-xs">
+                <a
+                  href={`mailto:${HOST_EMAIL}`}
+                  className={`rounded-sm text-white/75 hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
+                >
+                  {HOST_EMAIL}
+                </a>
+              </p>
+              <p className="font-mono text-xs tabular-nums text-white/75">
+                <a
+                  href={`tel:${HOST_PHONE_TEL}`}
+                  className={`rounded-sm hover:text-gold transition-colors duration-150 ${FOCUS_RING}`}
+                >
+                  {HOST_PHONE_DISPLAY}
+                </a>{' '}
+                · 08:00 – 20:00 IST
+              </p>
+            </address>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/60">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/75">
           <p suppressHydrationWarning>© {new Date().getFullYear()} Chaaya Neer, Bhimtal.</p>
           <p className="font-mono tabular-nums">Uttarakhand Tourism Registered Homestay</p>
         </div>

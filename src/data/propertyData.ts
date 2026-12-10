@@ -476,3 +476,13 @@ export const SEASONS = [
     note: 'Sunny afternoons outdoors and wood-fireplace coziness after sunset.',
   },
 ] as const;
+
+/**
+ * Spots pre-bookmarked when the page loads. Derived from FEATURED_ATTRACTIONS by id
+ * so renaming an attraction can't silently leave a stale name in the shortlist.
+ */
+export const DEFAULT_SAVED_SPOT_IDS = ['bhimtal-lake'] as const;
+
+export const DEFAULT_SAVED_SPOTS: string[] = FEATURED_ATTRACTIONS.filter((spot) =>
+  (DEFAULT_SAVED_SPOT_IDS as readonly string[]).includes(spot.id)
+).map((spot) => spot.name);

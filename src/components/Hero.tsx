@@ -1,14 +1,38 @@
 'use client';
 
-import { useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { GALLERY_PHOTOS, PROPERTY_SPECS } from '../data/propertyData';
 import { ResilientImage } from './ResilientImage';
 
+const FOCUS_RING =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
+
+const PANEL_ID = 'hero-room-panel';
+const tabId = (photoId: string) => `hero-room-tab-${photoId}`;
+const pad2 = (value: number) => String(value).padStart(2, '0');
+
 export function Hero() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeSlide = GALLERY_PHOTOS[activeSlideIndex];
+
+  // WAI-ARIA tabs pattern: arrow keys move between tabs (wrapping), Home/End jump
+  // to the ends, and only the selected tab sits in the Tab order.
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const count = GALLERY_PHOTOS.length;
+    let next: number | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (activeSlideIndex + 1) % count;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (activeSlideIndex - 1 + count) % count;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = count - 1;
+    if (next === null) return;
+
+    event.preventDefault();
+    setActiveSlideIndex(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <section id="top" className="bg-oak-deep text-white">
@@ -35,14 +59,14 @@ export function Hero() {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#reserve"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-oak-deep bg-gold rounded-xl hover:bg-gold-hover transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-oak-deep bg-gold rounded-xl hover:bg-gold-hover transition-colors duration-150 whitespace-nowrap shrink-0 ${FOCUS_RING}`}
                 >
                   Estimate Your Trip
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#attractions"
-                  className="inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-white border border-white/25 rounded-xl hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className={`inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-white border border-white/25 rounded-xl hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 ${FOCUS_RING}`}
                 >
                   See Bhimtal Spots
                 </a>
@@ -50,10 +74,12 @@ export function Hero() {
 
               {/* Interactive live room switcher */}
               <div className="pt-5 border-t border-white/12">
-                <p className="text-xs text-white/60 mb-2.5">Preview the room right here</p>
+                <p id="hero-room-tabs-label" className="text-xs text-white/75 mb-2.5">
+                  Preview the room right here
+                </p>
                 <div
                   role="tablist"
-                  aria-label="Preview suite areas"
+                  aria-labelledby="hero-room-tabs-label"
                   className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-white/8 rounded-xl border border-white/12"
                 >
                   {GALLERY_PHOTOS.map((photo, index) => {
@@ -61,11 +87,18 @@ export function Hero() {
                     return (
                       <button
                         key={photo.id}
+                        ref={(node) => {
+                          tabRefs.current[index] = node;
+                        }}
+                        id={tabId(photo.id)}
                         type="button"
                         role="tab"
                         aria-selected={isSelected}
+                        aria-controls={PANEL_ID}
+                        tabIndex={isSelected ? 0 : -1}
                         onClick={() => setActiveSlideIndex(index)}
-                        className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                        onKeyDown={handleTabKeyDown}
+                        className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${FOCUS_RING} ${
                           isSelected
                             ? 'text-oak-deep'
                             : 'text-white/75 hover:text-white'
@@ -75,6 +108,7 @@ export function Hero() {
                           <motion.span
                             layoutId="hero-room-tab"
                             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                            aria-hidden="true"
                             className="absolute inset-0 bg-gold rounded-lg z-0"
                           />
                         )}
@@ -88,7 +122,12 @@ export function Hero() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative w-full aspect-16/10 lg:aspect-auto lg:h-full min-h-80 sm:min-h-105 rounded-2xl overflow-hidden border border-white/15 bg-oak-mid">
+            <div
+              id={PANEL_ID}
+              role="tabpanel"
+              aria-labelledby={tabId(activeSlide.id)}
+              className="relative w-full aspect-16/10 lg:aspect-auto lg:h-full min-h-80 sm:min-h-105 rounded-2xl overflow-hidden border border-white/15 bg-oak-mid"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSlide.id}
@@ -103,6 +142,7 @@ export function Hero() {
                     alt={activeSlide.title}
                     fallbackTitle={activeSlide.title}
                     loading="eager"
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
                 </motion.div>
@@ -110,7 +150,7 @@ export function Hero() {
 
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent p-5 sm:p-6">
                 <p className="text-xs font-mono tabular-nums text-gold mb-1">
-                  0{activeSlideIndex + 1} / 0{GALLERY_PHOTOS.length} · {activeSlide.area}
+                  {pad2(activeSlideIndex + 1)} / {pad2(GALLERY_PHOTOS.length)} · {activeSlide.area}
                 </p>
                 <p className="font-display text-xl sm:text-2xl font-bold text-white leading-tight">
                   {activeSlide.title}
