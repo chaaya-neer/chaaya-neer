@@ -39,19 +39,19 @@ export function SuiteShowcase() {
 
   return (
     <section id="suite" className="py-16 lg:py-24 scroll-mt-16">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="max-w-300 mx-auto px-5 sm:px-8">
         {/* Section Heading */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12 items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs font-mono font-semibold text-[var(--color-cobalt)] mb-3">
-              Inside Deodar House <span aria-hidden="true">/</span> Upper Floor Private Suite
+            <p className="text-xs font-mono font-semibold text-cobalt mb-3">
+              Inside Chaaya Neer <span aria-hidden="true">/</span> Upper Floor Private Suite
             </p>
-            <h2 className="text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)]">
+            <h2 className="text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.06] tracking-tight text-ink">
               Not a sterile resort room. A real mountain sanctuary.
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[15px] leading-[1.65] text-[var(--color-ink-secondary)]">
+            <p className="text-[15px] leading-[1.65] text-ink-secondary">
               Built from dressed local stone and reclaimed Himalayan cedar, with big French doors that pull the pine forest straight into your morning routine.
             </p>
           </div>
@@ -65,7 +65,7 @@ export function SuiteShowcase() {
               type="button"
               onClick={() => setLightboxIndex(1)}
               aria-label={`Inspect ${GALLERY_PHOTOS[1].title} full screen`}
-              className="relative block w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-surface-tint)] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-oak-deep)]"
+              className="relative block w-full aspect-4/3 rounded-2xl overflow-hidden border border-hairline bg-surface-tint text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep"
             >
               <ResilientImage
                 src={GALLERY_PHOTOS[1].src}
@@ -73,15 +73,15 @@ export function SuiteShowcase() {
                 fallbackTitle={GALLERY_PHOTOS[1].title}
                 className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 sm:p-6">
-                <p className="text-xs font-mono tabular-nums text-[var(--color-gold)] mb-1">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent p-5 sm:p-6">
+                <p className="text-xs font-mono tabular-nums text-gold mb-1">
                   {GALLERY_PHOTOS[1].area}
                 </p>
                 <p className="font-display text-xl sm:text-2xl font-bold text-white">
                   {GALLERY_PHOTOS[1].title}
                 </p>
               </div>
-              <span className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-black/60 text-white group-hover:bg-[var(--color-gold)] group-hover:text-[var(--color-oak-deep)] transition-colors duration-150">
+              <span className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-black/60 text-white group-hover:bg-gold group-hover:text-oak-deep transition-colors duration-150">
                 <Maximize2 className="w-4 h-4" aria-hidden="true" />
               </span>
             </button>
@@ -94,7 +94,7 @@ export function SuiteShowcase() {
                 type="button"
                 onClick={() => setLightboxIndex(2)}
                 aria-label={`Inspect ${GALLERY_PHOTOS[2].title} full screen`}
-                className="relative block w-full aspect-[4/3] lg:h-full rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-surface-tint)] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-oak-deep)]"
+                className="relative block w-full aspect-4/3 lg:h-full rounded-2xl overflow-hidden border border-hairline bg-surface-tint text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep"
               >
                 <ResilientImage
                   src={GALLERY_PHOTOS[2].src}
@@ -102,23 +102,23 @@ export function SuiteShowcase() {
                   fallbackTitle={GALLERY_PHOTOS[2].title}
                   className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5">
-                  <p className="text-xs font-mono tabular-nums text-[var(--color-gold)] mb-1">
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent p-5">
+                  <p className="text-xs font-mono tabular-nums text-gold mb-1">
                     {GALLERY_PHOTOS[2].area}
                   </p>
                   <p className="font-display text-lg sm:text-xl font-bold text-white">
                     {GALLERY_PHOTOS[2].title}
                   </p>
                 </div>
-                <span className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-black/60 text-white group-hover:bg-[var(--color-gold)] group-hover:text-[var(--color-oak-deep)] transition-colors duration-150">
+                <span className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-black/60 text-white group-hover:bg-gold group-hover:text-oak-deep transition-colors duration-150">
                   <Maximize2 className="w-4 h-4" aria-hidden="true" />
                 </span>
               </button>
             </figure>
 
-            <div className="bg-[var(--color-oak-deep)] text-white rounded-2xl p-6 flex items-center justify-between gap-4">
+            <div className="bg-oak-deep text-white rounded-2xl p-6 flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-mono text-[var(--color-gold)] mb-1">
+                <p className="text-xs font-mono text-gold mb-1">
                   Fullscreen Gallery · 3 Spaces
                 </p>
                 <p className="font-display text-lg font-bold leading-snug">
@@ -128,7 +128,7 @@ export function SuiteShowcase() {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(0)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-[var(--color-oak-deep)] bg-[var(--color-gold)] rounded-xl hover:bg-[var(--color-gold-hover)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-oak-deep bg-gold rounded-xl hover:bg-gold-hover transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 Open Tour
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -138,13 +138,13 @@ export function SuiteShowcase() {
         </div>
 
         {/* Interactive Room Breakdown with Spring Tabs */}
-        <div className="bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-3xl p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-7 mb-7 border-b border-[var(--color-hairline)]">
+        <div className="bg-surface border border-hairline rounded-3xl p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-7 mb-7 border-b border-hairline">
             <div>
-              <p className="text-xs font-mono font-semibold text-[var(--color-cobalt)] mb-1.5">
+              <p className="text-xs font-mono font-semibold text-cobalt mb-1.5">
                 Room Breakdown
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
                 Everything dialed in for couples & remote weeks
               </h3>
             </div>
@@ -152,7 +152,7 @@ export function SuiteShowcase() {
             <div
               role="tablist"
               aria-label="Explore suite amenities"
-              className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-[var(--color-surface-tint)] rounded-xl self-start"
+              className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-surface-tint rounded-xl self-start"
             >
               {ROOM_TABS.map((tab) => {
                 const isSelected = tab.id === activeTab.id;
@@ -163,17 +163,17 @@ export function SuiteShowcase() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`relative px-3.5 py-2 text-xs font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-oak-deep)] ${
+                    className={`relative px-3.5 py-2 text-xs font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep ${
                       isSelected
                         ? 'text-white'
-                        : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
+                        : 'text-ink-secondary hover:text-ink'
                     }`}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="room-amenity-tab"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 bg-[var(--color-oak-deep)] rounded-lg -z-0"
+                        className="absolute inset-0 bg-oak-deep rounded-lg z-0"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -192,12 +192,12 @@ export function SuiteShowcase() {
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
             >
-              <div className="lg:col-span-4 bg-[var(--color-oak-deep)] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+              <div className="lg:col-span-4 bg-oak-deep text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono text-[var(--color-gold)]">
+                  <span className="text-xs font-mono text-gold">
                     Key Spec · {activeTab.label}
                   </span>
-                  <p className="font-display text-4xl sm:text-5xl font-extrabold text-[var(--color-gold)] tracking-tight mt-4 tabular-nums">
+                  <p className="font-display text-4xl sm:text-5xl font-extrabold text-gold tracking-tight mt-4 tabular-nums">
                     {activeTab.metricValue}
                   </p>
                   <p className="text-sm font-medium text-white/85 mt-2">
@@ -210,20 +210,20 @@ export function SuiteShowcase() {
               </div>
 
               <div className="lg:col-span-8 flex flex-col justify-center">
-                <h4 className="font-display text-2xl sm:text-3xl font-bold text-[var(--color-ink)] mb-3">
+                <h4 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-3">
                   {activeTab.headline}
                 </h4>
-                <p className="text-[15px] text-[var(--color-ink-secondary)] leading-relaxed mb-6 max-w-[60ch]">
+                <p className="text-[15px] text-ink-secondary leading-relaxed mb-6 max-w-[60ch]">
                   {activeTab.copy}
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {activeTab.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm text-[var(--color-ink)] bg-[var(--color-canvas)] border border-[var(--color-hairline)] rounded-xl p-3.5 leading-snug"
+                      className="flex items-start gap-2.5 text-sm text-ink bg-canvas border border-hairline rounded-xl p-3.5 leading-snug"
                     >
                       <Check
-                        className="w-4 h-4 text-[var(--color-cobalt)] mt-0.5 shrink-0"
+                        className="w-4 h-4 text-cobalt mt-0.5 shrink-0"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -246,10 +246,10 @@ export function SuiteShowcase() {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-4xl bg-[var(--color-oak-deep)] text-white rounded-2xl overflow-hidden border border-white/15"
+            className="relative w-full max-w-4xl bg-oak-deep text-white rounded-2xl overflow-hidden border border-white/15"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative aspect-[16/10] bg-black">
+            <div className="relative aspect-16/10 bg-black">
               <ResilientImage
                 src={activePhoto.src}
                 alt={activePhoto.title}
@@ -260,7 +260,7 @@ export function SuiteShowcase() {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close gallery"
-                className="absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-black/70 text-white hover:bg-[var(--color-gold)] hover:text-[var(--color-oak-deep)] transition-colors duration-150 cursor-pointer"
+                className="absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-black/70 text-white hover:bg-gold hover:text-oak-deep transition-colors duration-150 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -268,7 +268,7 @@ export function SuiteShowcase() {
 
             <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
-                <p className="text-xs font-mono tabular-nums text-[var(--color-gold)] mb-1">
+                <p className="text-xs font-mono tabular-nums text-gold mb-1">
                   0{lightboxIndex + 1} / 0{GALLERY_PHOTOS.length} · {activePhoto.area}
                 </p>
                 <h4 className="font-display text-2xl font-bold text-white">

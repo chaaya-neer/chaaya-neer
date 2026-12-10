@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-const title = 'Deodar House — Bhimtal Lakeside Suite';
+const title = 'Chaaya Neer — Bhimtal Lakeside Suite';
 const description =
   'A stone-and-deodar Airbnb suite overlooking Bhimtal Lake in Kumaon, Uttarakhand, featuring private lake-view veranda, property gallery, and curated local attractions guide.';
 

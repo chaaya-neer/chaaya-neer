@@ -20,7 +20,7 @@ export function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-ink)]">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Header />
       <main className="flex-1">
         <Hero />

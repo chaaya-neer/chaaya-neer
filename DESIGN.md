@@ -1,6 +1,6 @@
 # DESIGN.md
 
-The visual system for **Deodar House**. It records what the code already does, so new UI looks like it belongs. Tokens live in `src/app/globals.css` under `@theme`. When this file and the code disagree, the code wins, and you should update this file.
+The visual system for **Chaaya Neer**. It records what the code already does, so new UI looks like it belongs. Tokens live in `src/app/globals.css` under `@theme`. When this file and the code disagree, the code wins, and you should update this file.
 
 ## Direction
 
@@ -8,7 +8,7 @@ The palette comes from the cottage's gilded medallion logo: an oak-dark night wi
 
 ## Color
 
-Always reference colors by token, for example `bg-[var(--color-oak-deep)]`. Don't add raw hex values to components.
+Always reference colors by token through Tailwind's generated utilities, for example `bg-oak-deep`, `text-cobalt` or `border-hairline/50`. Don't write the long `bg-[var(--color-oak-deep)]` form, which the Tailwind extension flags. Don't add raw hex values to components.
 
 | Token | Hex | Role |
 |---|---|---|
@@ -34,7 +34,7 @@ Usage rules:
 - **Cobalt is the light-surface accent.** Use it for small labels, numbers and links, never for large fills or primary buttons.
 - **Text on oak** uses white at different opacities: `text-white` for headings, `/80` to `/85` for body, `/60` to `/75` for meta. Dividers on oak are `border-white/10` to `/15`, and translucent fills are `bg-white/8` to `/10`.
 - **Errors** currently use Tailwind's `text-red-700`. Prefer that, or add a `--color-danger` token if errors spread further.
-- Two raw hex values remain, both warm-tinted to match: the `ResilientImage` fallback gradient (`#f4ecd6` → `#f8f2e2` → `#ecdfbf`) and the lightbox overlay (`#120f0a/94`). Move them to tokens if they spread.
+- Two raw hex values remain, both warm-tinted to match: the `ResilientImage` fallback gradient (`from-surface-tint` → `#f8f2e2` → `#ecdfbf`) and the lightbox overlay (`#120f0a/94`). Move them to tokens if they spread.
 
 ## Typography
 
@@ -49,7 +49,7 @@ Fonts are self-hosted through `next/font/google` in `src/app/layout.tsx`, which 
 The type scale, as used in the code:
 
 - **Hero h1:** `text-[clamp(2.4rem,4.3vw,3.7rem)] font-bold leading-[1.03] tracking-[-0.03em]`
-- **Section h2:** `text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.025em]`
+- **Section h2:** `text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.06] tracking-tight`
 - **Card or sub-heading:** `font-display text-xl` to `text-2xl font-bold`
 - **Stat value:** `font-display text-2xl sm:text-[28px] font-extrabold leading-none tabular-nums`
 - **Body:** `text-[15px] leading-relaxed`, or `leading-[1.65]` in the hero, in `ink-secondary`
@@ -65,7 +65,7 @@ More rules:
 
 ## Layout and spacing
 
-- **Container:** `max-w-[1200px] mx-auto px-5 sm:px-8` in every section, the header and the footer.
+- **Container:** `max-w-300 mx-auto px-5 sm:px-8` in every section, the header and the footer.
 - **Section rhythm:** `py-16 lg:py-24`. Alternate backgrounds (canvas, then `surface-tint` with `border-y border-hairline`) to separate sections without heavy dividers.
 - **Grid:** a 12-column grid at `lg`, with asymmetric splits such as 5/7 in the hero and 7/5 in the booking form. Content stacks to one column on mobile.
 - **Section header pattern:** eyebrow, then h2, then a lead paragraph in a `max-w-2xl` block on the left, with controls such as tabs aligned to the bottom right (`lg:flex-row lg:items-end justify-between`).
@@ -75,21 +75,21 @@ More rules:
 ## Shape, borders and depth
 
 - **Radius scale:** `rounded-lg` for small buttons, tab pills and the inner icon button. `rounded-xl` for primary CTAs, inputs and tab tracks. `rounded-2xl` for image frames and cards. `rounded-3xl` for large form panels.
-- **Borders:** cards have a 1 px `border-[var(--color-hairline)]`. Dark blocks use `border-white/12`.
+- **Borders:** cards have a 1 px `border-hairline`. Dark blocks use `border-white/12`.
 - **No box shadows.** Show depth through borders, background contrast and a small hover lift (`hover:-translate-y-1`).
-- **Images:** `object-cover` inside a fixed aspect ratio (`aspect-[4/3]` for cards, `aspect-[16/10]` for the hero). On hover, zoom the image inside its frame with `group-hover:scale-[1.04]`. Caption overlays use `bg-gradient-to-t from-black/85 via-black/45 to-transparent`.
+- **Images:** `object-cover` inside a fixed aspect ratio (`aspect-4/3` for cards, `aspect-16/10` for the hero). On hover, zoom the image inside its frame with `group-hover:scale-[1.04]`. Caption overlays use `bg-linear-to-t from-black/85 via-black/45 to-transparent`.
 
 ## Components
 
 | Component | Recipe |
 |---|---|
-| **Primary button** | `inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-[var(--color-oak-deep)] bg-[var(--color-gold)] hover:bg-[var(--color-gold-hover)] rounded-xl`, with an optional trailing `ArrowUpRight` icon. The compact header version is `px-4 py-2 text-xs rounded-lg`. |
+| **Primary button** | `inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-oak-deep bg-gold hover:bg-gold-hover rounded-xl`, with an optional trailing `ArrowUpRight` icon. The compact header version is `px-4 py-2 text-xs rounded-lg`. |
 | **Secondary on dark** | `px-5 py-3.5 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl` |
-| **Text link (light)** | `text-xs font-semibold text-[var(--color-cobalt)] hover:underline`, or `hover:text-[var(--color-cobalt-hover)]` |
+| **Text link (light)** | `text-xs font-semibold text-cobalt hover:underline`, or `hover:text-cobalt-hover` |
 | **Segmented tabs** | A track (`inline-flex gap-1 p-1 rounded-xl border`) containing `role="tab"` buttons (`px-3.5 py-2 text-xs font-bold rounded-lg`). The active state is a `motion.span` pill with a shared `layoutId` sliding behind the label. On dark, the pill is gold with oak text. On light, it's oak with white text. |
 | **Card** | `bg-surface border border-hairline rounded-2xl overflow-hidden`: image on top, then a padded body with an eyebrow, title, summary, and actions in the footer. |
 | **Spec strip** | A full-width gold band with a 2- or 4-column grid of mono label, big display value and small note. |
-| **Input** | `h-11 px-3 text-sm bg-[var(--color-canvas)] border border-hairline rounded-xl focus:border-[var(--color-oak-deep)] focus:outline-none`. Use `font-mono tabular-nums` for dates and numbers, and `accent-[var(--color-oak-deep)]` for checkboxes. |
+| **Input** | `h-11 px-3 text-sm bg-canvas border border-hairline rounded-xl focus:border-oak-deep focus:outline-none`. Use `font-mono tabular-nums` for dates and numbers, and `accent-oak-deep` for checkboxes. |
 | **Field error** | `<p role="alert" className="mt-1.5 text-xs font-semibold text-red-700">`, directly under the field. |
 | **Image** | Always render photos through `ResilientImage`, which falls back to a gradient tile with a `Mountain` icon and the title. |
 | **Icons** | Use `lucide-react` at `w-4 h-4` inline or `w-5 h-5` standalone, with `aria-hidden="true"` when decorative. |

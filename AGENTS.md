@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. `CLAUDE.md` and `GEMIN
 
 ## Project
 
-**Deodar House: Bhimtal Lakeside Suite** is a single-page marketing and booking-enquiry site for a lakeside Airbnb suite in Bhimtal, Kumaon, Uttarakhand. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
+**Chaaya Neer: Bhimtal Lakeside Suite** is a single-page marketing and booking-enquiry site for a lakeside Airbnb suite in Bhimtal, Kumaon, Uttarakhand. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
 
 ## Stack
 
@@ -52,7 +52,7 @@ src/components/
 - **Server and client components:** `src/app/*` files are server components. `HomePage.tsx` and every component that uses hooks, event handlers or `window` start with `'use client'`. Keep `layout.tsx` and `page.tsx` free of hooks. Add new routes as `src/app/<route>/page.tsx`.
 - **Hydration:** the page is prerendered at build time, so render output must not depend on the current time, `Math.random()` or `window`. Compute those in `useEffect` or in event handlers. See how `StayDetailsAndBooking.tsx` sets its default dates after mount.
 - **State:** `HomePage.tsx` owns `savedSpots` (string names) and passes it down along with toggle and remove callbacks. There is no router, global store or persistence.
-- **Styling:** use Tailwind utilities with CSS-variable colors, for example `bg-[var(--color-canvas)]` and `text-[var(--color-ink)]`. Add new colors as tokens in `src/app/globals.css` `@theme` instead of hard-coding hex values. The fonts are `font-display` (Bricolage Grotesque), `font-sans` (Plus Jakarta Sans) and `font-mono` (IBM Plex Mono). They're loaded by `next/font` in `layout.tsx` as `--font-bricolage`, `--font-jakarta` and `--font-plex-mono`, and mapped in an `@theme inline` block. Add a new font in both places.
+- **Styling:** use the Tailwind utilities generated from the theme tokens, for example `bg-canvas`, `text-ink` and `max-w-300`. Prefer the canonical class the Tailwind extension suggests over arbitrary values such as `bg-[var(--color-canvas)]` or `max-w-[1200px]`. Add new colors as tokens in `src/app/globals.css` `@theme` instead of hard-coding hex values. The fonts are `font-display` (Bricolage Grotesque), `font-sans` (Plus Jakarta Sans) and `font-mono` (IBM Plex Mono). They're loaded by `next/font` in `layout.tsx` as `--font-bricolage`, `--font-jakarta` and `--font-plex-mono`, and mapped in an `@theme inline` block. Add a new font in both places.
 - **Images:** they live in `public/images/` and are referenced as root-relative strings such as `'/images/...jpg'` in `propertyData.ts`. Render photos through `ResilientImage`, which is a plain `<img>` and not `next/image`.
 - **Visual design:** follow `DESIGN.md` for colors, type, spacing, components and motion. Read it before you build or restyle UI.
 - Components are named exports (`export function Hero`). `App` is the default export.
@@ -68,3 +68,21 @@ src/components/
 
 - `@google/genai`, `express`, `dotenv` and `tsx` are leftovers from the AI Studio template. If you add server-side Gemini calls, use a Route Handler (`src/app/api/.../route.ts`) and read `process.env.GEMINI_API_KEY` there. Never expose the key to client components.
 - The `clean` script uses `rm -rf`, which fails in plain Windows `cmd`. Use Git Bash or PowerShell's `Remove-Item`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

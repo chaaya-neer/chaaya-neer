@@ -1,0 +1,13 @@
+{
+  // Show git status colors in the Explorer, including gray-out for ignored files.
+  "git.enabled": true,
+  "git.decorations.enabled": true,
+  "explorer.decorations.colors": true,
+  "explorer.decorations.badges": true,
+
+  // Dracula's default ignored-file color (#6272a4) is too close to normal text.
+  // Make git-ignored files (node_modules, .next, .env.local, ...) clearly dim.
+  "workbench.colorCustomizations": {
+    "gitDecoration.ignoredResourceForeground": "#6b6b7b"
+  }
+}

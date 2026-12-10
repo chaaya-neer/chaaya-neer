@@ -11,13 +11,13 @@ export function Hero() {
   const activeSlide = GALLERY_PHOTOS[activeSlideIndex];
 
   return (
-    <section id="top" className="bg-[var(--color-oak-deep)] text-white">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+    <section id="top" className="bg-oak-deep text-white">
+      <div className="max-w-300 mx-auto px-5 sm:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
         {/* Asymmetric 12-column hero with live room-view switcher */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between py-1">
             <div>
-              <p className="text-xs font-mono tracking-wide text-[var(--color-gold)] mb-5">
+              <p className="text-xs font-mono tracking-wide text-gold mb-5">
                 Bhimtal, Uttarakhand <span aria-hidden="true">/</span> 1,370 m{' '}
                 <span aria-hidden="true">/</span> Private Lake Suite
               </p>
@@ -35,14 +35,14 @@ export function Hero() {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#reserve"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[var(--color-oak-deep)] bg-[var(--color-gold)] rounded-xl hover:bg-[var(--color-gold-hover)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-oak-deep bg-gold rounded-xl hover:bg-gold-hover transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   Estimate Your Trip
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#attractions"
-                  className="inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-white border border-white/25 rounded-xl hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
+                  className="inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-white border border-white/25 rounded-xl hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   See Bhimtal Spots
                 </a>
@@ -65,9 +65,9 @@ export function Hero() {
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => setActiveSlideIndex(index)}
-                        className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)] ${
+                        className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                           isSelected
-                            ? 'text-[var(--color-oak-deep)]'
+                            ? 'text-oak-deep'
                             : 'text-white/75 hover:text-white'
                         }`}
                       >
@@ -75,7 +75,7 @@ export function Hero() {
                           <motion.span
                             layoutId="hero-room-tab"
                             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                            className="absolute inset-0 bg-[var(--color-gold)] rounded-lg -z-0"
+                            className="absolute inset-0 bg-gold rounded-lg z-0"
                           />
                         )}
                         <span className="relative z-10">{photo.shortLabel}</span>
@@ -88,7 +88,7 @@ export function Hero() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full min-h-[320px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-white/15 bg-[var(--color-oak-mid)]">
+            <div className="relative w-full aspect-16/10 lg:aspect-auto lg:h-full min-h-80 sm:min-h-105 rounded-2xl overflow-hidden border border-white/15 bg-oak-mid">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSlide.id}
@@ -108,8 +108,8 @@ export function Hero() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 sm:p-6">
-                <p className="text-xs font-mono tabular-nums text-[var(--color-gold)] mb-1">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent p-5 sm:p-6">
+                <p className="text-xs font-mono tabular-nums text-gold mb-1">
                   0{activeSlideIndex + 1} / 0{GALLERY_PHOTOS.length} · {activeSlide.area}
                 </p>
                 <p className="font-display text-xl sm:text-2xl font-bold text-white leading-tight">
@@ -125,17 +125,17 @@ export function Hero() {
       </div>
 
       {/* High-contrast sunlit gold 4-column spec strip below the hero split */}
-      <div className="bg-[var(--color-gold)] text-[var(--color-oak-deep)] border-y border-[var(--color-oak-deep)]/15">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-8">
+      <div className="bg-gold text-oak-deep border-y border-oak-deep/15">
+        <div className="max-w-300 mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-8">
           {PROPERTY_SPECS.map((spec) => (
             <div key={spec.label} className="flex flex-col">
-              <span className="text-xs font-mono font-medium text-[var(--color-oak-deep)]/75 mb-1">
+              <span className="text-xs font-mono font-medium text-oak-deep/75 mb-1">
                 {spec.label}
               </span>
               <span className="font-display text-2xl sm:text-[28px] font-extrabold leading-none tracking-tight tabular-nums">
                 {spec.value}
               </span>
-              <span className="text-xs font-medium text-[var(--color-oak-deep)]/85 mt-1.5">
+              <span className="text-xs font-medium text-oak-deep/85 mt-1.5">
                 {spec.note}
               </span>
             </div>

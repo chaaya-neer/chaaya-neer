@@ -50,19 +50,19 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
   return (
     <section
       id="attractions"
-      className="py-16 lg:py-24 bg-[var(--color-surface-tint)] border-y border-[var(--color-hairline)] scroll-mt-16"
+      className="py-16 lg:py-24 bg-surface-tint border-y border-hairline scroll-mt-16"
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="max-w-300 mx-auto px-5 sm:px-8">
         {/* Header + Spring-animated Category Filter */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono font-semibold text-[var(--color-cobalt)] mb-3">
+            <p className="text-xs font-mono font-semibold text-cobalt mb-3">
               The Bhimtal Bucket List <span aria-hidden="true">/</span> Zero Tourist Traps
             </p>
-            <h2 className="text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)] mb-3">
+            <h2 className="text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.06] tracking-tight text-ink mb-3">
               Lakes, secret forest loops & sunset spots nearby
             </h2>
-            <p className="text-[15px] text-[var(--color-ink-secondary)] leading-relaxed">
+            <p className="text-[15px] text-ink-secondary leading-relaxed">
               Bookmark any spot you want to hit — we’ll attach your shortlist straight to your booking inquiry so we can line up timings, trails, or a local cab.
             </p>
           </div>
@@ -70,7 +70,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
           <div
             role="tablist"
             aria-label="Filter Bhimtal attractions"
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-xl self-start lg:self-end"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-surface border border-hairline rounded-xl self-start lg:self-end"
           >
             {CATEGORY_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -81,17 +81,17 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`relative px-3.5 py-2 text-xs font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-oak-deep)] ${
+                  className={`relative px-3.5 py-2 text-xs font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep ${
                     isActive
                       ? 'text-white'
-                      : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
+                      : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="guide-category-tab"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 bg-[var(--color-oak-deep)] rounded-lg -z-0"
+                      className="absolute inset-0 bg-oak-deep rounded-lg z-0"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -111,26 +111,26 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
               return (
                 <article
                   key={spot.id}
-                  className="group bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-2xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1"
+                  className="group bg-surface border border-hairline rounded-2xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className="relative aspect-[4/3] bg-[var(--color-oak-deep)] overflow-hidden">
+                  <div className="relative aspect-4/3 bg-oak-deep overflow-hidden">
                     <ResilientImage
                       src={spot.image}
                       alt={`${spot.name} near Bhimtal`}
                       fallbackTitle={spot.name}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-5 py-4 flex items-end justify-between gap-2">
-                      <span className="text-xs font-mono tabular-nums text-[var(--color-gold)] font-medium">
+                    <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/30 to-transparent px-5 py-4 flex items-end justify-between gap-2">
+                      <span className="text-xs font-mono tabular-nums text-gold font-medium">
                         {spot.distanceKm} · {spot.travelTime}
                       </span>
                       <button
                         type="button"
                         onClick={() => onToggleSaveSpot(spot.name)}
                         aria-pressed={isSaved}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)] ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                           isSaved
-                            ? 'bg-[var(--color-gold)] text-[var(--color-oak-deep)]'
+                            ? 'bg-gold text-oak-deep'
                             : 'bg-black/65 text-white hover:bg-black/85'
                         }`}
                       >
@@ -150,22 +150,22 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                   </div>
 
                   <div className="p-6 flex flex-col flex-1">
-                    <p className="text-xs font-mono text-[var(--color-ink-muted)] mb-1.5">
+                    <p className="text-xs font-mono text-ink-muted mb-1.5">
                       {spot.categoryLabel} <span aria-hidden="true">·</span> Best {spot.bestTime}
                     </p>
-                    <h3 className="font-display text-2xl font-bold text-[var(--color-ink)] mb-2.5">
+                    <h3 className="font-display text-2xl font-bold text-ink mb-2.5">
                       {spot.name}
                     </h3>
-                    <p className="text-sm text-[var(--color-ink-secondary)] leading-relaxed mb-5 flex-1">
+                    <p className="text-sm text-ink-secondary leading-relaxed mb-5 flex-1">
                       {spot.summary}
                     </p>
 
-                    <div className="pt-4 border-t border-[var(--color-hairline)] flex flex-col gap-3">
+                    <div className="pt-4 border-t border-hairline flex flex-col gap-3">
                       <button
                         type="button"
                         onClick={() => toggleHostNote(spot.id)}
                         aria-expanded={noteOpen}
-                        className="w-full flex items-center justify-between text-xs font-bold text-[var(--color-cobalt)] hover:text-[var(--color-cobalt-hover)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-oak-deep)]"
+                        className="w-full flex items-center justify-between text-xs font-bold text-cobalt hover:text-cobalt-hover transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep"
                       >
                         <span>{noteOpen ? 'Hide Local Cheat Code' : 'Read Local Cheat Code'}</span>
                         {noteOpen ? (
@@ -176,7 +176,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                       </button>
 
                       {noteOpen && (
-                        <p className="text-xs leading-relaxed text-[var(--color-oak-deep)] bg-[var(--color-gold)]/45 rounded-xl p-3.5 font-medium">
+                        <p className="text-xs leading-relaxed text-oak-deep bg-gold/45 rounded-xl p-3.5 font-medium">
                           {spot.hostNote}
                         </p>
                       )}
@@ -192,32 +192,32 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
         {filteredDirectory.length > 0 && (
           <div className="mb-16">
             <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
                 Underrated side quests within 15 minutes
               </h3>
-              <span className="text-xs font-mono tabular-nums text-[var(--color-ink-muted)]">
+              <span className="text-xs font-mono tabular-nums text-ink-muted">
                 {savedSpots.length} {savedSpots.length === 1 ? 'spot' : 'spots'} saved to your trip
               </span>
             </div>
 
-            <div className="bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-2xl divide-y divide-[var(--color-hairline)] overflow-hidden">
+            <div className="bg-surface border border-hairline rounded-2xl divide-y divide-hairline overflow-hidden">
               {filteredDirectory.map((place) => {
                 const isExpanded = expandedDirId === place.id;
                 const isSaved = savedSpots.includes(place.name);
 
                 return (
                   <div key={place.id}>
-                    <div className="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--color-canvas)]/70 transition-colors duration-150">
+                    <div className="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-canvas/70 transition-colors duration-150">
                       <button
                         type="button"
                         onClick={() => setExpandedDirId(isExpanded ? null : place.id)}
                         aria-expanded={isExpanded}
-                        className="flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-oak-deep)]"
+                        className="flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-deep"
                       >
-                        <h4 className="font-display text-xl font-bold text-[var(--color-ink)]">
+                        <h4 className="font-display text-xl font-bold text-ink">
                           {place.name}
                         </h4>
-                        <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
+                        <p className="text-xs text-ink-muted mt-0.5">
                           {place.categoryLabel} <span aria-hidden="true">·</span>{' '}
                           {place.elevationOrEra} <span aria-hidden="true">·</span>{' '}
                           <span className="font-mono tabular-nums">
@@ -233,8 +233,8 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                           aria-pressed={isSaved}
                           className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                             isSaved
-                              ? 'bg-[var(--color-oak-deep)] text-[var(--color-gold)] border-[var(--color-oak-deep)]'
-                              : 'bg-[var(--color-canvas)] text-[var(--color-ink)] border-[var(--color-hairline)] hover:border-[var(--color-oak-deep)]'
+                              ? 'bg-oak-deep text-gold border-oak-deep'
+                              : 'bg-canvas text-ink border-hairline hover:border-oak-deep'
                           }`}
                         >
                           {isSaved ? (
@@ -253,7 +253,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                           type="button"
                           onClick={() => setExpandedDirId(isExpanded ? null : place.id)}
                           aria-label={isExpanded ? `Collapse ${place.name}` : `Expand ${place.name}`}
-                          className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-tint)] cursor-pointer"
+                          className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-ink-secondary hover:bg-surface-tint cursor-pointer"
                         >
                           {isExpanded ? (
                             <ChevronUp className="w-4 h-4" />
@@ -266,14 +266,14 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
 
                     {isExpanded && (
                       <div className="px-5 sm:px-6 pb-6 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
-                        <p className="lg:col-span-7 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+                        <p className="lg:col-span-7 text-sm text-ink-secondary leading-relaxed">
                           {place.summary}
                         </p>
-                        <div className="lg:col-span-5 bg-[var(--color-canvas)] border border-[var(--color-hairline)] rounded-xl p-4">
-                          <p className="text-xs font-mono tabular-nums text-[var(--color-cobalt)] font-semibold mb-1">
+                        <div className="lg:col-span-5 bg-canvas border border-hairline rounded-xl p-4">
+                          <p className="text-xs font-mono tabular-nums text-cobalt font-semibold mb-1">
                             Best window · {place.bestTime}
                           </p>
-                          <p className="text-xs text-[var(--color-ink)] leading-relaxed">
+                          <p className="text-xs text-ink leading-relaxed">
                             {place.hostTip}
                           </p>
                         </div>
@@ -287,11 +287,11 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
         )}
 
         {/* Bold Deep-Pine 3-Day Weekend Planner + Seasons */}
-        <div className="bg-[var(--color-oak-deep)] text-white rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="bg-oak-deep text-white rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
               <div>
-                <p className="text-xs font-mono text-[var(--color-gold)] mb-2">
+                <p className="text-xs font-mono text-gold mb-2">
                   Steal This Itinerary
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
@@ -315,7 +315,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                       onClick={() => setSelectedDay(item.day)}
                       className={`relative px-3.5 py-2 text-xs font-mono font-bold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                         isSelected
-                          ? 'text-[var(--color-oak-deep)]'
+                          ? 'text-oak-deep'
                           : 'text-white/80 hover:text-white'
                       }`}
                     >
@@ -323,7 +323,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                         <motion.span
                           layoutId="itinerary-day-tab"
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          className="absolute inset-0 bg-[var(--color-gold)] rounded-lg -z-0"
+                          className="absolute inset-0 bg-gold rounded-lg z-0"
                         />
                       )}
                       <span className="relative z-10">{item.label}</span>
@@ -338,7 +338,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                 <h4 className="font-display text-xl sm:text-2xl font-bold text-white">
                   {activeItinerary.title}
                 </h4>
-                <span className="text-xs font-mono text-[var(--color-gold)]">
+                <span className="text-xs font-mono text-gold">
                   {activeItinerary.pace}
                 </span>
               </div>
@@ -346,7 +346,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
               <ol className="space-y-4">
                 {activeItinerary.stops.map((stop) => (
                   <li key={stop.time} className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
-                    <span className="sm:col-span-2 font-mono text-xs font-semibold tabular-nums text-[var(--color-gold)] pt-0.5">
+                    <span className="sm:col-span-2 font-mono text-xs font-semibold tabular-nums text-gold pt-0.5">
                       {stop.time}
                     </span>
                     <div className="sm:col-span-10">
@@ -363,7 +363,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
 
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-mono text-[var(--color-gold)] mb-2">
+              <p className="text-xs font-mono text-gold mb-2">
                 Weather Check
               </p>
               <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-6">
@@ -375,7 +375,7 @@ export function BhimtalGuide({ savedSpots, onToggleSaveSpot }: BhimtalGuideProps
                   <div key={item.season} className="py-4">
                     <div className="flex items-baseline justify-between gap-4 mb-1">
                       <span className="text-sm font-bold text-white">{item.season}</span>
-                      <span className="text-xs font-mono font-semibold tabular-nums text-[var(--color-gold)]">
+                      <span className="text-xs font-mono font-semibold tabular-nums text-gold">
                         {item.temp}
                       </span>
                     </div>

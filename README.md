@@ -2,7 +2,7 @@
 <img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
 </div>
 
-# Deodar House: Bhimtal Lakeside Suite
+# Chaaya Neer: Bhimtal Lakeside Suite
 
 A Next.js (App Router) site for a lakeside suite in Bhimtal, Uttarakhand. It was originally scaffolded in Google AI Studio.
 
