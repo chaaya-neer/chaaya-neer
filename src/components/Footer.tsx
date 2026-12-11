@@ -1,5 +1,6 @@
-import { DEVELOPER, HOSTS, LOCATION } from '../data/propertyData';
+import { DEVELOPER, HOSTS, INSTAGRAM, LOCATION } from '../data/propertyData';
 import { gmailComposeUrl, NEW_TAB, whatsappUrl } from '../lib/contactLinks';
+import { ResilientImage } from './ResilientImage';
 
 const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold';
@@ -36,6 +37,32 @@ export function Footer() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </p>
+            <div className="mt-6 flex items-center gap-4">
+              <a
+                href={INSTAGRAM.url}
+                {...NEW_TAB}
+                className={`shrink-0 rounded-lg ${FOCUS_RING}`}
+              >
+                <ResilientImage
+                  src={INSTAGRAM.qrImage}
+                  alt={`Instagram QR code for ${INSTAGRAM.handle} (opens in a new tab)`}
+                  className="w-32 h-auto rounded-lg"
+                  loading="lazy"
+                />
+              </a>
+              <div>
+                <p className="text-xs font-mono text-white/75 mb-1">Follow Along</p>
+                <a
+                  href={INSTAGRAM.url}
+                  {...NEW_TAB}
+                  className={`text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 rounded-sm hover:text-gold hover:decoration-gold transition-colors duration-150 ${FOCUS_RING}`}
+                >
+                  {INSTAGRAM.handle} on Instagram
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <p className="text-xs text-white/60 mt-1">Scan the code or tap to follow.</p>
+              </div>
+            </div>
           </div>
 
           <nav aria-labelledby="footer-jump-to" className="md:col-span-3">

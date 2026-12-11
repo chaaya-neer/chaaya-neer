@@ -532,6 +532,13 @@ export const HOSTS = {
   phoneTel: '+917980789278',
 } as const;
 
+/** The stay's Instagram profile, shown in the footer with its scannable QR code. */
+export const INSTAGRAM = {
+  handle: '@chaayaneer',
+  url: 'https://www.instagram.com/chaayaneer?avpt=OHVnMnoxM21vaGxk',
+  qrImage: assetPath('/images/social/instagram-qr.jpg'),
+} as const;
+
 /** Website credit shown at the bottom of the footer. */
 export const DEVELOPER = {
   name: 'Mridul Roy',

@@ -46,6 +46,7 @@ vitest.config.ts            Test runner config
 postcss.config.mjs          Tailwind v4 PostCSS plugin
 public/images/suite/         Real photos of the suite (resized to ≤1600 px, metadata stripped)
 public/images/attractions/   Photos of nearby attractions
+public/images/social/        Social assets (Instagram QR code, used in the footer via INSTAGRAM)
 src/app/layout.tsx          Root layout: <html>, next/font setup, SEO/OG metadata
 src/app/page.tsx            Route "/" (server component) that renders <HomePage />
 src/app/globals.css         Tailwind import, @theme design tokens, base styles
