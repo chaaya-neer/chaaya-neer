@@ -8,7 +8,7 @@ const FOOTER_LINKS = [
   { href: '#suite', label: 'The Room' },
   { href: '#gallery', label: 'Photo Tour' },
   { href: '#attractions', label: 'Bhimtal Bucket List' },
-  { href: '#reserve', label: 'Trip Calculator' },
+  { href: '#reserve', label: 'Booking Enquiry' },
 ] as const;
 
 export function Footer() {

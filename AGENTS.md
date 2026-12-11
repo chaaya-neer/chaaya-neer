@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. `CLAUDE.md` and `GEMIN
 
 ## Project
 
-**Chaaya Neer: A-Frame Attic Cottage in Bhimtal** is a single-page marketing and booking-enquiry site for an A-frame attic cottage in Nishola, Bhimtal (Bhowali Range), Uttarakhand. The address, plus code and tagline live in `LOCATION` in `propertyData.ts`. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route, and the booking form validates input on the client and shows a confirmation without sending anything.
+**Chaaya Neer: A-Frame Attic Cottage in Bhimtal** is a single-page marketing and booking-enquiry site for an A-frame attic cottage in Nishola, Bhimtal (Bhowali Range), Uttarakhand. The address, plus code and tagline live in `LOCATION` in `propertyData.ts`. It was scaffolded in Google AI Studio as a Vite app and has since moved to **Next.js (App Router)**. The page is prerendered statically at build time and then hydrated. Everything interactive runs on the client. There is no backend or API route. The enquiry form validates input on the client, then opens a prefilled `mailto:` draft in the guest's mail app; the site itself sends nothing.
 
 ## Stack
 
@@ -22,9 +22,16 @@ npm run dev        # Next dev server on http://localhost:3000 (binds 0.0.0.0)
 npm run build      # static export to out/ (output: 'export')
 npm run preview    # serve out/ on http://localhost:3000
 npm run lint       # type-check only (tsc --noEmit); there is no ESLint
+npm test           # Vitest, once (npm run test:watch to re-run on save)
 ```
 
-There is no test runner. Treat `npm run lint` and `npm run build` as the checks to run before you finish a change.
+Run `npm run lint`, `npm test` and `npm run build` before you finish a change. In CI, `lint` and `test` run as separate jobs in parallel, and `build` (then `deploy`) only starts when both pass.
+
+## Tests
+
+- Vitest (`vitest.config.ts`). Tests sit next to the code as `*.test.ts` / `*.test.tsx` under `src/`.
+- Pure logic runs in Node. Component tests start with `// @vitest-environment jsdom` and use Testing Library (`@testing-library/react`, `@testing-library/user-event`).
+- Keep logic testable by putting it in `src/lib/` (see `enquiry.ts`, used by `EnquiryForm.tsx`). Browser navigation goes through `navigateTo()` in `src/lib/navigate.ts` so tests can `vi.mock` it; jsdom can't navigate.
 
 ## Layout
 
@@ -32,6 +39,10 @@ There is no test runner. Treat `npm run lint` and `npm run build` as the checks 
 next.config.ts              Next.js config: static export, basePath from PAGES_BASE_PATH
 .github/workflows/nextjs.yml  Builds on PRs; deploys out/ to GitHub Pages from main
 src/lib/assetPath.ts        Prefixes public/ URLs with the base path
+src/lib/contactLinks.ts     WhatsApp, Gmail and mailto: link builders
+src/lib/enquiry.ts          Enquiry form logic: Aadhaar formatting, validation, email draft
+src/lib/navigate.ts         navigateTo(): window.location wrapper, mocked in tests
+vitest.config.ts            Test runner config
 postcss.config.mjs          Tailwind v4 PostCSS plugin
 public/images/suite/         Real photos of the suite (resized to ≤1600 px, metadata stripped)
 public/images/attractions/   Photos of nearby attractions
@@ -40,14 +51,16 @@ src/app/page.tsx            Route "/" (server component) that renders <HomePage 
 src/app/globals.css         Tailwind import, @theme design tokens, base styles
 src/app/icon.jpeg           Favicon (Next.js file convention, auto-linked in <head>)
 src/app/apple-icon.jpeg     iOS home-screen icon (same logo)
-src/data/propertyData.ts    All content (types, gallery, room tabs, attractions, itinerary, pricing)
+src/data/propertyData.ts    All content (types, gallery, room tabs, attractions, itinerary, Airbnb listings, enquiry copy)
 src/components/
   HomePage.tsx              Client boundary: page composition + shared "saved spots" state
   Header.tsx, Footer.tsx
   Hero.tsx
   SuiteShowcase.tsx         Gallery + room tabs
   BhimtalGuide.tsx          Attractions (category filter, save/unsave spots)
-  StayDetailsAndBooking.tsx Pricing, house details, enquiry form with validation
+  StayDetailsAndBooking.tsx Guest reviews, Airbnb aside, getting here, house basics
+  EnquiryForm.tsx           Direct-booking enquiry (#reserve): form + aside listing the details needed; validates, then opens a mailto: draft to HOSTS.email
+  AirbnbEmbed.tsx           <aside> card with Airbnb listing widgets side by side (SDK loaded after mount); data in AIRBNB_LISTINGS + AIRBNB_ASIDE
   ResilientImage.tsx        <img> with a styled fallback when loading fails
 ```
 
@@ -55,12 +68,12 @@ src/components/
 
 - **Content lives in `src/data/propertyData.ts`.** Edit copy, prices, attractions and images there, not inline in components. Add or extend the exported interfaces when the shape changes.
 - **Server and client components:** `src/app/*` files are server components. `HomePage.tsx` and every component that uses hooks, event handlers or `window` start with `'use client'`. Keep `layout.tsx` and `page.tsx` free of hooks. Add new routes as `src/app/<route>/page.tsx`.
-- **Hydration:** the page is prerendered at build time, so render output must not depend on the current time, `Math.random()` or `window`. Compute those in `useEffect` or in event handlers. See how `StayDetailsAndBooking.tsx` sets its default dates after mount.
-- **State:** `HomePage.tsx` owns `savedSpots` (string names) and passes it down along with toggle and remove callbacks. There is no router, global store or persistence.
+- **Hydration:** the page is prerendered at build time, so render output must not depend on the current time, `Math.random()` or `window`. Compute those in `useEffect` or in event handlers. See how `AirbnbEmbed.tsx` adds Airbnb's script after mount.
+- **State:** `HomePage.tsx` owns `savedSpots` (string names) and passes it to `BhimtalGuide` with a toggle callback and to the enquiry form, which adds the list to the email. There is no router, global store or persistence.
 - **Styling:** use the Tailwind utilities generated from the theme tokens, for example `bg-canvas`, `text-ink` and `max-w-300`. Prefer the canonical class the Tailwind extension suggests over arbitrary values such as `bg-[var(--color-canvas)]` or `max-w-[1200px]`. Add new colors as tokens in `src/app/globals.css` `@theme` instead of hard-coding hex values. The fonts are `font-display` (Bricolage Grotesque), `font-sans` (Plus Jakarta Sans) and `font-mono` (IBM Plex Mono). They're loaded by `next/font` in `layout.tsx` as `--font-bricolage`, `--font-jakarta` and `--font-plex-mono`, and mapped in an `@theme inline` block. Add a new font in both places.
 - **Images:** they live in `public/images/` and are referenced as root-relative strings such as `'/images/...jpg'` in `propertyData.ts`. Render photos through `ResilientImage`, which is a plain `<img>` and not `next/image`. **Wrap every `public/` URL in `assetPath()`** (see `PROPERTY_IMAGES`). The site deploys to GitHub Pages under `/chaaya-neer/`, and Next.js doesn't prefix raw `<img src>` strings, so an unwrapped `/images/...` path 404s in production.
 - **Visual design:** follow `DESIGN.md` for colors, type, spacing, components and motion. Read it before you build or restyle UI.
-- **Contact links:** phone numbers open a WhatsApp chat and emails open Gmail compose, both in a new tab. Build them with `whatsappUrl()`, `gmailComposeUrl()` and `NEW_TAB` from `src/lib/contactLinks.ts`, not with `tel:` or `mailto:`. Contact details live in `HOSTS` and `DEVELOPER` in `propertyData.ts`.
+- **Contact links:** phone numbers open a WhatsApp chat and emails open Gmail compose, both in a new tab. Build them with `whatsappUrl()`, `gmailComposeUrl()` and `NEW_TAB` from `src/lib/contactLinks.ts`, not with `tel:` or `mailto:`. The one exception is the enquiry form's "Compose Email" button, which uses `mailtoUrl()` so the draft arrives prefilled. Contact details live in `HOSTS` and `DEVELOPER` in `propertyData.ts`.
 - Components are named exports (`export function Hero`). `App` is the default export.
 - The `@/*` path alias maps to `src/`, for example `@/components/HomePage`.
 - Keep the `metadata` export in `src/app/layout.tsx` in sync with `metadata.json` when the property name or description changes.
