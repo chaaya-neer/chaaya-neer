@@ -70,14 +70,6 @@ export interface GuestReview {
   quote: string;
 }
 
-export interface StayAddon {
-  id: string;
-  label: string;
-  description: string;
-  priceInr: number;
-  unit: 'per stay' | 'per night';
-}
-
 export const PROPERTY_IMAGES = {
   // Real photos of the suite (public/images/suite/)
   suiteOverview: assetPath('/images/suite/suite-overview.jpg'),
@@ -495,30 +487,6 @@ export const ARRIVAL_ROUTES = [
   },
 ] as const;
 
-export const STAY_ADDONS: StayAddon[] = [
-  {
-    id: 'kathgodam-pickup',
-    label: 'Kathgodam Station Cab Pickup',
-    description: 'Private hill sedan waiting at the station exit straight to our gate.',
-    priceInr: 1400,
-    unit: 'per stay',
-  },
-  {
-    id: 'kumaoni-dinner',
-    label: 'Hearthside Kumaoni Thali Dinner (For 2)',
-    description: 'Home-cooked local dinner served hot in your suite with wood fire lit.',
-    priceInr: 950,
-    unit: 'per night',
-  },
-  {
-    id: 'sattal-birding',
-    label: 'Guided Sattal Forest & Birding Walk',
-    description: '3-hour morning trail through Sattal oak woods with a local naturalist & chai.',
-    priceInr: 2200,
-    unit: 'per stay',
-  },
-];
-
 export const SEASONS = [
   {
     season: 'Spring · Mar – May',
@@ -584,4 +552,59 @@ export const LOCATION = {
   /** Centre of plus code 7JXX9G6W+32C. */
   coordinates: '29.3602° N, 79.5450° E',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=7JXX9G6W%2B32C',
+} as const;
+
+export interface AirbnbListing {
+  /** Airbnb room ID, passed to the embed as data-id. */
+  id: string;
+  /** Short name, used in the book button's accessible label. */
+  name: string;
+  url: string;
+  /** Fallback link text, shown if Airbnb's script can't load. */
+  summary: string;
+}
+
+/** The Airbnb listings, shown side by side as Airbnb's embed widget in the aside under the guest reviews. */
+export const AIRBNB_LISTINGS: AirbnbListing[] = [
+  {
+    id: '1743409918847592357',
+    name: 'Bed and breakfast',
+    url: 'https://www.airbnb.co.in/rooms/1743409918847592357?guests=1&adults=1&s=66&source=embed_widget',
+    summary: 'Bed and breakfast in Bhimtal · ★5.0 · 3 bedrooms · 7 beds · 2 private bathrooms',
+  },
+  {
+    id: '1724662601592371975',
+    name: 'Cabin',
+    url: 'https://www.airbnb.co.in/rooms/1724662601592371975?adults=1&s=66&source=embed_widget',
+    summary: 'Cabin in Bhimtal · ★5.0 · 1 bedroom · 2 beds · 1.5 bathrooms',
+  },
+];
+
+/** Copy for the Airbnb aside, and the script that turns the frames into listing cards. */
+export const AIRBNB_ASIDE = {
+  sdkUrl: 'https://www.airbnb.co.in/embeddable/airbnb_jssdk',
+  eyebrow: 'Also on Airbnb',
+  heading: 'Prefer booking through Airbnb?',
+  body: 'Same hosts, two ways to stay. Book either listing on Airbnb if you want its payment protection and reviews in one place, or send a direct request below.',
+  bookLabel: 'Click to book',
+} as const;
+
+/** Copy for the direct-booking enquiry form (#reserve). "Compose Email" opens a mailto: draft to HOSTS.email. */
+export const ENQUIRY_FORM = {
+  eyebrow: 'Direct Booking Enquiry',
+  heading: 'Ask the hosts directly',
+  intro: 'Fill this in and tap Compose Email. Your email app opens with everything ready to send to the hosts.',
+  submitLabel: 'Compose Email',
+  emailSubject: 'Booking enquiry',
+  /** The aside beside the form: what each field needs and why. */
+  asideEyebrow: 'Before You Start',
+  asideHeading: 'Details to keep handy',
+  asideFields: [
+    { label: 'Name', hint: 'Full name of the lead guest, as on your ID.' },
+    { label: 'Phone No', hint: 'A 10-digit mobile number, ideally on WhatsApp. That is where the hosts reply fastest.' },
+    { label: 'Aadhaar No', hint: 'The 12-digit number on your Aadhaar card, for guest ID verification.' },
+    { label: 'Email Id', hint: 'Where you want the confirmation and any follow-up.' },
+    { label: 'Query', hint: 'Check-in and check-out dates, number of guests, arrival plans or any question.' },
+  ],
+  asideNote: 'Nothing is sent from this site. Compose Email opens a draft in your own email app, and you choose when to send it.',
 } as const;

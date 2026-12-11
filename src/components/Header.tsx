@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { href: '#suite', label: 'The Room' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#attractions', label: 'Bhimtal Spots' },
-  { href: '#reserve', label: 'Trip Calc' },
+  { href: '#reserve', label: 'Enquire' },
 ] as const;
 
 const FOCUS_RING_TIGHT =

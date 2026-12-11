@@ -64,7 +64,7 @@ export function Hero() {
                   href="#reserve"
                   className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-oak-deep bg-gold rounded-xl hover:bg-gold-hover transition-colors duration-150 whitespace-nowrap shrink-0 ${FOCUS_RING}`}
                 >
-                  Estimate Your Trip
+                  Send an Enquiry
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a

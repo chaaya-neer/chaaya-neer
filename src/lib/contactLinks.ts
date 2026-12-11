@@ -13,5 +13,14 @@ export function gmailComposeUrl(email: string): string {
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 }
 
+/**
+ * A mailto: link with subject and body filled in. Used only by the enquiry form,
+ * which needs a prefilled draft in the guest's own mail app; contact links keep
+ * using gmailComposeUrl().
+ */
+export function mailtoUrl(email: string, subject: string, body: string): string {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /** Attributes for a link that opens an external site in a new tab. */
 export const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;

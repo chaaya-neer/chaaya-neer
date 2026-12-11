@@ -40,10 +40,7 @@ export function HomePage() {
             savedSpots={savedSpots}
             onToggleSaveSpot={handleToggleSaveSpot}
           />
-          <StayDetailsAndBooking
-            savedSpots={savedSpots}
-            onRemoveSpot={handleToggleSaveSpot}
-          />
+          <StayDetailsAndBooking savedSpots={savedSpots} />
         </main>
         <Footer />
       </div>
