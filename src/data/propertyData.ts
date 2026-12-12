@@ -86,12 +86,60 @@ export const PROPERTY_IMAGES = {
   naukuchiatal: assetPath('/images/attractions/naukuchiatal-lake.jpg'),
 } as const;
 
+/** Nightly rate, shown in the hero spec strip and in House Basics. */
+export const RATE = {
+  price: '₹6,000',
+  guests: 'up to 4 guests',
+  extraGuests: 'Charge for extra guests can be discussed',
+} as const;
+
 export const PROPERTY_SPECS = [
   { label: 'Altitude', value: '1,370 m', note: 'Mist literally drifts past the deck' },
   { label: 'Work Wi-Fi', value: '150 Mbps', note: 'Fiber + 24h power backup' },
-  { label: 'Per Person', value: '₹3,400', note: 'Split for 2 · brekkie included' },
+  { label: 'Per Suite / Night', value: RATE.price, note: `For ${RATE.guests} · Groceries included` },
   { label: 'To Bhimtal Lake', value: '≈ 2 km', note: 'As the crow flies · short drive' },
 ] as const;
+
+/** Current offers, shown as a centred row under the spec strip. Empty the list to hide the row. */
+export const SPECIAL_OFFERS: readonly string[] = [
+  'Seasonal Discount Available',
+  'Extra Long Stay Discount also Available, such as WFH, etc.',
+];
+
+/** Statement band between the suite and the Bhimtal guide. One point per phrase, in order. */
+export const STAY_PROMISE = {
+  eyebrow: 'Your home away from home',
+  phrases: ['Work in Peace,', 'Eat Healthy,', 'Relax in Nature!'],
+  points: [
+    { value: '150 Mbps', detail: 'Fiber Wi-Fi with 24h power backup, and quiet surroundings to focus in.' },
+    { value: '24/7', detail: 'Kitchen and groceries to cook your own healthy meals, or ask us to cook (chargeable).' },
+    { value: '≈ 2 km', detail: 'To Bhimtal Lake, with pine hills and lush greenery all around you.' },
+  ],
+  ctaLabel: 'See Long-Stay Offers',
+} as const;
+
+/** Long-stay discount panel, shown just above the enquiry form. */
+export const LONG_STAY_OFFER = {
+  eyebrow: 'Special Long-Stay Discounts',
+  heading: 'Stay Longer, Save More!',
+  intro:
+    'Planning an extended stay? We offer special discounts for work-from-home professionals, remote workers and anyone after a peaceful home away from home, surrounded by lush greenery.',
+  /** Highlighted in the long-stay panel and in House Basics. */
+  discount: { value: '10% off', condition: '4+ nights' },
+  facilitiesHeading: 'Our special facilities',
+  /** `icon` is a key of FACILITY_ICONS in LongStayOffer.tsx. */
+  facilities: [
+    { icon: 'work', title: 'Peaceful workspace', detail: 'Quiet surroundings, ideal for remote working' },
+    { icon: 'home', title: 'Comfortable stay', detail: 'Homely suite with essential amenities' },
+    { icon: 'food', title: 'Kitchen & groceries 24/7', detail: 'Cook your own meals, or have them cooked on request (chargeable)' },
+    { icon: 'pickup', title: 'Airport pickup', detail: 'Chargeable · 12 hours’ prior notice needed' },
+    { icon: 'discount', title: 'Long-stay discounts', detail: 'Attractive savings on extended stays' },
+  ],
+  tagline: 'Work in Peace, Eat Healthy, Relax in Nature!',
+  contactLine: 'Contact us for exclusive long-stay packages.',
+  enquireLabel: 'Send an Enquiry',
+  whatsappLabel: 'Chat on WhatsApp',
+} as const;
 
 /**
  * Photo tour of the suite. Order matters:
@@ -187,12 +235,12 @@ export const ROOM_TABS: RoomTab[] = [
     id: 'sleep',
     label: 'Sleep & Views',
     headline: 'Wake up to lake fog, not hotel hallway noise',
-    copy: 'You get the entire upper floor to yourself with a private stone-step entry, acoustic French doors, and thick slate walls that stay breezy in summer and cozy in winter.',
+    copy: 'You get the entire upper floor to yourself with a private stone-step entry, a single acoustic door, and thick slate walls that stay breezy in summer and cozy in winter.',
     metricValue: '640 sq ft',
     metricLabel: 'Private suite + covered deck',
     highlights: [
-      'Solid teak king bed with orthopedic latex mattress & crisp cotton percale',
-      'Double French doors opening straight from the bed onto the lake veranda',
+      'Solid teak double bed with orthopedic latex mattress & crisp cotton percale',
+      'Single door opening straight from the bed onto the lake veranda',
       'Hot pressurized rain shower with locally pressed Himalayan apricot bath oils',
       'Blackout khadi drapes for guilt-free 10 AM mountain sleep-ins',
     ],
@@ -214,14 +262,14 @@ export const ROOM_TABS: RoomTab[] = [
   {
     id: 'food',
     label: 'Food & Chai',
-    headline: 'Homemade Kumaoni breakfast served right on your deck',
-    copy: 'Skip overpriced tourist buffets. Our caretaker family cooks fresh mountain breakfasts downstairs using fruit and greens from June Estate orchards.',
+    headline: 'Groceries included, so cook whenever you like',
+    copy: 'Skip overpriced tourist buffets. Cook your own breakfast, lunch and dinner in the suite’s kitchenette with the groceries we provide. Want a night off? Our caretaker family can cook for you on request, at an extra charge.',
     metricValue: 'Included',
-    metricLabel: 'Daily breakfast · 07:30 – 10:30',
+    metricLabel: 'Groceries · Meals on request are chargeable',
     highlights: [
-      'Rotating spread of mandua rotis, alu ke gutke, farm eggs & plum jam',
+      'Two-burner gas stove, dish rack and crockery for cooking your own meals',
       'Bottomless masala chai, Kausani green tea & freshly ground pour-over',
-      'Optional hearthside Kumaoni thali dinners cooked fresh on request',
+      'Hearthside Kumaoni thali dinners cooked fresh on request (chargeable)',
       'Filtered mountain spring water refilled daily in glass carafes',
     ],
   },
@@ -262,7 +310,7 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     category: 'trails',
     categoryLabel: 'Forest & Trails',
     distanceKm: '≈ 1.5 km',
-    travelTime: 'Short drive',
+    travelTime: '10 min drive',
     bestTime: '07:00 – 11:30',
     image: PROPERTY_IMAGES.sattal,
     summary:
@@ -282,7 +330,7 @@ export const FEATURED_ATTRACTIONS: FeaturedAttraction[] = [
     summary:
       'The deepest nine-cornered lake in the region, framed by lotus blooms and terraced hillsides. Best spot around for sunset kayaking or doing absolutely nothing.',
     hostNote:
-      'Walk the shaded western footpath near the weathered wooden jetty around 16:30, then grab hot ginger-lemon tea at the tiny ridge café above Kamal Tal.',
+      'Walk the shaded western footpath around 16:30, then grab hot ginger-lemon tea at the tiny ridge café above Kamal Tal.',
   },
 ];
 
@@ -360,7 +408,7 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
       {
         time: '16:15',
         place: 'Bhimtal Embankment & Island Row',
-        detail: 'Head down to the Bhimtal jetty for a slow wooden rowboat loop around the central island as the light turns gold.',
+        detail: 'Head down to Bhimtal Lake for a slow wooden rowboat loop around the central island as the light turns gold.',
       },
       {
         time: '18:00',
@@ -370,7 +418,7 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
       {
         time: '20:00',
         place: 'Fireplace Kumaoni Dinner',
-        detail: 'Head back for crackling oak logs, steaming bhatt ki churkani, red mountain rice, and warm jaggery halwa.',
+        detail: 'Head back to crackling oak logs and cook your own dinner, or request a Kumaoni spread of bhatt ki churkani and red mountain rice (chargeable).',
       },
     ],
   },
@@ -383,7 +431,7 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
       {
         time: '07:15',
         place: 'Sattal Secret Shoreline Loop',
-        detail: '25-minute scenic drive into the oak sanctuary for forest trails around Nal Damyanti Tal and Garuda Tal.',
+        detail: '10-minute scenic drive into the oak sanctuary for forest trails around Nal Damyanti Tal and Garuda Tal.',
       },
       {
         time: '11:30',
@@ -416,7 +464,7 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
       {
         time: '09:15',
         place: 'Big Veranda Breakfast',
-        detail: 'Mandua rotis, farm eggs, plum jam, and one last slow coffee facing the water.',
+        detail: 'Cook up a slow breakfast, or request one in advance (chargeable), with one last coffee facing the water.',
       },
       {
         time: '11:30',
@@ -471,7 +519,7 @@ export const ARRIVAL_ROUTES = [
     hub: 'Pantnagar Airport (PGH)',
     distance: '56 km',
     duration: '1 hr 40 min',
-    notes: 'Short daily flights from Delhi & Dehradun with a scenic uphill drive.',
+    notes: 'Short daily flights from Delhi & Dehradun with a scenic uphill drive. Airport pickup available (chargeable) with 12 hours’ prior notice.',
   },
   {
     hub: 'Delhi NCR Road Trip (NH-9)',

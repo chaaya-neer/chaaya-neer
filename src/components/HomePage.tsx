@@ -8,6 +8,7 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { StayDetailsAndBooking } from './StayDetailsAndBooking';
+import { StayPromise } from './StayPromise';
 import { SuiteShowcase } from './SuiteShowcase';
 
 export function HomePage() {
@@ -36,6 +37,7 @@ export function HomePage() {
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           <Hero />
           <SuiteShowcase />
+          <StayPromise />
           <BhimtalGuide
             savedSpots={savedSpots}
             onToggleSaveSpot={handleToggleSaveSpot}

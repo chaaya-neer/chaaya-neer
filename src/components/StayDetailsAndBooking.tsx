@@ -1,9 +1,10 @@
 'use client';
 
-import { ARRIVAL_ROUTES, GUEST_REVIEWS, HOSTS } from '../data/propertyData';
+import { ARRIVAL_ROUTES, GUEST_REVIEWS, HOSTS, LONG_STAY_OFFER, RATE } from '../data/propertyData';
 import { NEW_TAB, whatsappUrl } from '../lib/contactLinks';
 import { AirbnbEmbed } from './AirbnbEmbed';
 import { EnquiryForm } from './EnquiryForm';
+import { LongStayOffer } from './LongStayOffer';
 
 interface StayDetailsAndBookingProps {
   savedSpots: string[];
@@ -105,7 +106,7 @@ export function StayDetailsAndBooking({ savedSpots }: StayDetailsAndBookingProps
               House Basics
             </p>
             <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink mb-6">
-              No 20-page rulebook — just 5 essentials
+              No 20-page rulebook — just 6 essentials
             </h3>
 
             <dl className="bg-surface border border-hairline rounded-2xl divide-y divide-hairline px-5 sm:px-6 text-sm">
@@ -116,9 +117,20 @@ export function StayDetailsAndBooking({ savedSpots }: StayDetailsAndBookingProps
                 </dd>
               </div>
               <div className="py-4 flex justify-between gap-4">
-                <dt className="text-ink-secondary">Long-stay perk</dt>
-                <dd className="font-mono text-xs font-semibold tabular-nums text-cobalt text-right">
-                  10% off 4+ nights
+                <dt className="text-ink-secondary">Suite rate</dt>
+                <dd className="text-xs font-medium text-ink text-right max-w-[28ch]">
+                  <span className="font-mono font-semibold tabular-nums text-cobalt">
+                    {RATE.price} / night
+                  </span>{' '}
+                  for {RATE.guests}
+                  <br />
+                  {RATE.extraGuests}
+                </dd>
+              </div>
+              <div className="py-4 flex items-center justify-between gap-4">
+                <dt className="font-bold text-ink">Long-stay perk</dt>
+                <dd className="px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-gold bg-oak-deep rounded-lg text-right">
+                  {LONG_STAY_OFFER.discount.value} {LONG_STAY_OFFER.discount.condition}
                 </dd>
               </div>
               <div className="py-4 flex justify-between gap-4">
@@ -151,6 +163,8 @@ export function StayDetailsAndBooking({ savedSpots }: StayDetailsAndBookingProps
             </dl>
           </div>
         </div>
+
+        <LongStayOffer />
 
         {/* Direct booking enquiry (#reserve) */}
         <EnquiryForm savedSpots={savedSpots} />

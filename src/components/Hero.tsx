@@ -3,7 +3,7 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { GALLERY_PHOTOS, LOCATION, PROPERTY_SPECS } from '../data/propertyData';
+import { GALLERY_PHOTOS, LOCATION, PROPERTY_SPECS, SPECIAL_OFFERS } from '../data/propertyData';
 import { ResilientImage } from './ResilientImage';
 
 // The hero previews the first four photos of the tour; the rest live in the gallery.
@@ -54,7 +54,7 @@ export function Hero() {
               </h1>
 
               <p className="text-[15px] sm:text-base leading-[1.65] text-white/80 max-w-[42ch] mb-8 tracking-[0.005em]">
-                A private stone-and-deodar upper suite tucked in the pine hills with its own lake-facing daybed deck, 150 Mbps fiber, homemade Kumaoni breakfast, and a real wood fireplace.
+                A private stone-and-deodar upper suite tucked in the pine hills with its own lake-facing daybed deck, 150 Mbps fiber, a kitchenette with groceries included, and a real wood fireplace.
               </p>
             </div>
 
@@ -167,11 +167,11 @@ export function Hero() {
         </div>
       </div>
 
-      {/* High-contrast sunlit gold 4-column spec strip below the hero split */}
+      {/* High-contrast sunlit gold 4-column spec strip below the hero split, with offers in a centred row */}
       <div className="bg-gold text-oak-deep border-y border-oak-deep/15">
         <div className="max-w-300 mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-8">
           {PROPERTY_SPECS.map((spec) => (
-            <div key={spec.label} className="flex flex-col">
+            <div key={spec.label} className="flex flex-col items-center text-center">
               <span className="text-xs font-mono font-medium text-oak-deep/75 mb-1">
                 {spec.label}
               </span>
@@ -184,6 +184,20 @@ export function Hero() {
             </div>
           ))}
         </div>
+        {SPECIAL_OFFERS.length > 0 && (
+          <div className="max-w-300 mx-auto px-5 sm:px-8 pb-6">
+            <ul className="pt-5 border-t border-oak-deep/15 flex flex-wrap items-center justify-center gap-2.5">
+              {SPECIAL_OFFERS.map((offer) => (
+                <li
+                  key={offer}
+                  className="px-3 py-1.5 text-xs font-semibold text-center text-gold bg-oak-deep rounded-lg"
+                >
+                  {offer}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
