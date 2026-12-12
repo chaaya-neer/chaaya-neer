@@ -52,7 +52,7 @@ export function SuiteShowcase() {
           </div>
           <div className="lg:col-span-5">
             <p className="text-[15px] leading-[1.65] text-ink-secondary">
-              Built from dressed local stone and reclaimed Himalayan cedar, with big French doors that pull the pine forest straight into your morning routine.
+              Built from dressed local stone and reclaimed Himalayan cedar, with a single door that brings the pine forest straight into your morning routine.
             </p>
           </div>
         </div>
@@ -205,7 +205,7 @@ export function SuiteShowcase() {
                   </p>
                 </div>
                 <p className="text-xs text-white/65 mt-8 pt-4 border-t border-white/15">
-                  Included for all guests · Zero surprise add-on fees for Wi-Fi, parking, or breakfast.
+                  Wi-Fi, parking and groceries included for all guests · Meals cooked on request are chargeable.
                 </p>
               </div>
 

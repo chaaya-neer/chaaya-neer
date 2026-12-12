@@ -38,6 +38,7 @@ Run `npm run lint`, `npm test` and `npm run build` before you finish a change. I
 ```
 next.config.ts              Next.js config: static export, basePath from PAGES_BASE_PATH
 .github/workflows/nextjs.yml  Builds on PRs; deploys out/ to GitHub Pages from main
+docs/*.md                   Guest-facing reference docs (UPPERCASE names, hand-written from the site content; update when it changes)
 src/lib/assetPath.ts        Prefixes public/ URLs with the base path
 src/lib/contactLinks.ts     WhatsApp, Gmail and mailto: link builders
 src/lib/enquiry.ts          Enquiry form logic: Aadhaar formatting, validation, email draft
@@ -58,8 +59,10 @@ src/components/
   Header.tsx, Footer.tsx
   Hero.tsx
   SuiteShowcase.tsx         Gallery + room tabs
+  StayPromise.tsx           "Work in Peace, Eat Healthy, Relax in Nature!" band (#promise); copy in STAY_PROMISE
   BhimtalGuide.tsx          Attractions (category filter, save/unsave spots)
   StayDetailsAndBooking.tsx Guest reviews, Airbnb aside, getting here, house basics
+  LongStayOffer.tsx         Long-stay discount panel (#long-stay), above the enquiry form; copy in LONG_STAY_OFFER
   EnquiryForm.tsx           Direct-booking enquiry (#reserve): form + aside listing the details needed; validates, then opens a mailto: draft to HOSTS.email
   AirbnbEmbed.tsx           <aside> card with Airbnb listing widgets side by side (SDK loaded after mount); data in AIRBNB_LISTINGS + AIRBNB_ASIDE
   ResilientImage.tsx        <img> with a styled fallback when loading fails
